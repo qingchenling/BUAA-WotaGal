@@ -17,9 +17,6 @@ image b angry = Placeholder("boy")
 
 define N_a = Character("NPC A")
 
-define player_name = "player"
-define P = Character("[player_name]")
-
 label test:
 
     $ save_name = "Test Cha"

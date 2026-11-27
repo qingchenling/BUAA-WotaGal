@@ -2,6 +2,7 @@
 #游戏初始化是全局变量存储
 #把所有变量尽量都写在这里，然后调整变量的方法写作api中，这样后续变量改变时可以看谁调用的api中函数
 #基础属性（数值）
+default player_name = "player"
 default week = 1
 default fame = 0
 default skill = 18
