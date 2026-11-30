@@ -34,10 +34,14 @@ screen say(who, what):
             size 32
             font say_text_font
 
+    # 快捷菜单：原来用 yalign 1.0 会贴在屏幕最底边，只露出半行字，
+    # 鼠标很难点中。改成固定 ypos，往上提 26px 并加一条底色。
+    add Solid("#0b1c2bbb") xysize (1920, 46) ypos 1002
+
     hbox:
         xalign 0.5
-        yalign 1.0
-        spacing 10
+        ypos 1010
+        spacing 18
 
         button:
             action QuickSave()

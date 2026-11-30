@@ -1,32 +1,32 @@
-﻿
+
 ## Background
 
 # 咏曼剧场
-image BG yongman = Placeholder("bg")
-image BG practice_room = Placeholder("bg")
-image BG sky = Placeholder("bg")
-image BG school_gate = Placeholder("bg")
-image BG BJOne = Placeholder("bg")
+image BG yongman = Transform("assets/background/auditorium.png", xysize=(1920, 1080), fit="cover")
+image BG practice_room = Transform("assets/background/practice_room.png", xysize=(1920, 1080), fit="cover")
+image BG sky = Transform("assets/background/skymirror.png", xysize=(1920, 1080), fit="cover")
+image BG school_gate = Transform("assets/background/bg uni.jpg", xysize=(1920, 1080), fit="cover")
+image BG BJOne = Transform("assets/background/cafeinterior.png", xysize=(1920, 1080), fit="cover")
 
 # 校内场景
 image BG dorm = Placeholder("bg")
-image BG sports_field = Placeholder("bg")
-image BG canteen = Placeholder("bg")
+image BG sports_field = Transform("assets/background/lawn.png", xysize=(1920, 1080), fit="cover")
+image BG canteen = Transform("assets/background/cafeinterior.png", xysize=(1920, 1080), fit="cover")
 image BG hospital = Placeholder("bg")
 image BG hospital_bench = Placeholder("bg")
-image BG study_room = Placeholder("bg")
-image BG campus_night = Placeholder("bg")
+image BG study_room = Transform("assets/background/quietcorner.png", xysize=(1920, 1080), fit="cover")
+image BG campus_night = Transform("assets/background/bg meadow.jpg", xysize=(1920, 1080), fit="cover")
 image BG campus_sunset = Placeholder("bg")
 image BG recruitment_booth = Placeholder("bg")
 
 # 校外场景
-image BG restaurant = Placeholder("bg")
-image BG beitou = Placeholder("bg")
+image BG restaurant = Transform("assets/background/cafeinterior.png", xysize=(1920, 1080), fit="cover")
+image BG beitou = Transform("assets/background/bg lecturehall.jpg", xysize=(1920, 1080), fit="cover")
 image BG pku_practice = Placeholder("bg")
 image BG subway = Placeholder("bg")
 
 # 演出场景
-image BG stage = Placeholder("bg")
+image BG stage = Transform("assets/background/stage.png", xysize=(1920, 1080), fit="cover")
 image BG backstage = Placeholder("bg")
 image BG side_stage = Placeholder("bg")
 image BG echo = Placeholder("bg")
@@ -44,21 +44,21 @@ define OP = "assets/op.mp4"
 
 # 差分编号见 docs/start.md。以下按剧本已有的出场标记预留立绘。
 define C_lin = Character("林若")
-image Lin normal = Placeholder("girl")
-image Lin surprise = Placeholder("girl")
-image Lin serious = Placeholder("girl")
-image Lin relax = Placeholder("girl")
-image Lin happy = Placeholder("girl")
-image Lin eye_roll = Placeholder("girl")
+image Lin normal = "assets/characters/lin_normal.png"
+image Lin surprise = "assets/characters/lin_normal.png"
+image Lin serious = "assets/characters/lin_normal.png"
+image Lin relax = "assets/characters/lin_normal.png"
+image Lin happy = "assets/characters/lin_normal.png"
+image Lin eye_roll = "assets/characters/lin_normal.png"
 
 define C_song = Character("宋柯")
 image Song normal = Placeholder("boy")
 image Song angry = Placeholder("boy")
 
 define C_ye = Character("叶子")
-image Ye normal = Placeholder("girl")
-image Ye shy = Placeholder("girl")
-image Ye happy = Placeholder("girl")
+image Ye normal = "assets/characters/ye_normal.png"
+image Ye shy = "assets/characters/ye_normal.png"
+image Ye happy = "assets/characters/ye_normal.png"
 
 define NPC_yonagi = Character("夜凪")
 image Yonagi normal = Placeholder("boy")

@@ -10,6 +10,8 @@ image Lin meeting = Placeholder("bg")
 
 label W1:
 
+    $ has_acted = False
+
     $ save_name = "第 1 周"
 
     "林若带你过了一遍完整的动作。你终于学会了。"
@@ -60,7 +62,7 @@ label W1:
 # undo: 若启用初见林若 CG，此处切回剧场背景。
     # scene BG yongman
 
-    show Lin serious at center
+    show Lin serious at bust_center
 
     C_lin "新人？"
 
@@ -70,7 +72,7 @@ label W1:
 
     P "假期里自己看过一点"
 
-    show Lin normal
+    show Lin normal at bust_center
 
     C_lin "哦，那慢慢学吧，先从OAD开始，照着这个视频练习吧，练好了叫我来看"
 
@@ -93,7 +95,7 @@ label W1:
 
     P "宅艺群里那个公告是你写的吗？"
 
-    show Lin relax
+    show Lin relax at bust_center
 
     C_lin "那个……不是…是很久以前的了"
 
@@ -149,7 +151,7 @@ label W1:
     # play sound ActionSound
     # play music BGM2
 
-    show Lin serious at center
+    show Lin serious at bust_center
 
     C_lin "练的怎么样了"
 
@@ -160,19 +162,19 @@ label W1:
     "我将两棒交叉放在身体侧上方，腰部发力，像打高尔夫一样将双手甩到了身体的另一侧。"
     "镜中的光弧已极其顺畅，我沉浸在发力的感觉中。"
 
-    show Lin serious at center
+    show Lin serious at bust_center
 
     C_lin "停一下"
 
     "但刚打没多久就被叫停了。"
 
-    show Lin normal
+    show Lin normal at bust_center
 
     C_lin "你的重心要跟着你的发力向对侧移动，首先你的站法就不对，怎么能移得了重心"
 
     "是她和视频里一样，膝盖微弯，往地上一杵看上去充满力量感。"
 
-    show Lin serious
+    show Lin serious at bust_center
 
     C_lin "首先你要把重心压下来，双脚略宽于肩或者更宽"
     C_lin "如果想站的更稳，两脚可以微微内扣，将自己牢牢地抓在地面上"
@@ -192,7 +194,7 @@ label W1:
 
     "双腿站开，按照她说的发力方式做，明显感觉发力更加顺畅了。"
 
-    show Lin serious at center
+    show Lin serious at bust_center
 
     C_lin "不对，等我给你录一下"
 
@@ -200,7 +202,7 @@ label W1:
 
     P "呃……"
 
-    show Lin normal
+    show Lin normal at bust_center
 
     C_lin "没事，又不往外发，照着自己的视频纠错是技艺提升最快的路子"
     C_lin "好了，开始录了"
@@ -209,7 +211,7 @@ label W1:
 
     "我选择妥协，回想一遍刚才说的所有的技巧，按心中完美的光弧发力。"
 
-    show Lin serious
+    show Lin serious at bust_center
 
     C_lin "行了，来看"
 
@@ -227,17 +229,17 @@ label W1:
 
     scene BG yongman with fade
     # play music BGM1
-    show Lin normal at center
+    show Lin normal at bust_center
 
     C_lin "时间不早了，来录歌吧"
 
     P "录歌？"
 
-    show Lin relax
+    show Lin relax at bust_center
 
     C_lin "是的，每次来练习都要录歌，是对每次练习的总结以及留档"
 
-    show Lin normal
+    show Lin normal at bust_center
 
     C_lin "你有什么想录的歌吗？按规矩新人先选，bpm合适就行"
 
@@ -248,7 +250,7 @@ label W1:
     C_lin "像Aメロ，会有约定俗成的打法，三个OAD一个四拍，ニーハイオーハイ四拍"
     C_lin "然后两个OAD八拍，四段突ソイヤ八拍，也就是你刚才那个视频后面学的"
 
-    show Lin serious
+    show Lin serious at bust_center
 
     C_lin "你就打Aメロ部分，跟我打就行。所以选什么歌想好了吗？"
 
@@ -266,13 +268,13 @@ label W1:
 
     "结果到了周常活动结束，舞蹈房还是只有我们两个人。"
 
-    show Lin normal at center
+    show Lin normal at bust_center
 
     C_lin "就在这里分开吧"
 
     P "行，这对棒…"
 
-    show Lin relax
+    show Lin relax at bust_center
 
     C_lin "你拿着吧，也不是我的……好好保管，自己底下还可以练练。下次记得充好电带来"
 
@@ -282,11 +284,11 @@ label W1:
 
     P "嗯，我对wota真的很感兴趣，想努力试试"
 
-    show Lin normal
+    show Lin normal at bust_center
 
     C_lin "……你今天进步很快，下周还是这个时间，地点看群，{nw}"
 
-    show Lin happy
+    show Lin happy at bust_center
 
     extend "我等你"
 
@@ -312,4 +314,6 @@ label W1:
 
     scene black with fade
 
-    return
+    call week_action
+
+    jump W2

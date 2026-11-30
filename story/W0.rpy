@@ -9,6 +9,8 @@ image flash_departure = Placeholder("bg")
 
 label W0:
 
+    $ has_acted = False
+
     $ save_name = "序章：第 0 周"
 
     # 闪回使用同一构图，分四段让旧社员陆续淡出。
@@ -32,8 +34,8 @@ label W0:
 
     scene BG yongman with dissolve
     play music BGM6
-    show Song normal at left
-    show Lin normal at right
+    show Song normal at bust_left
+    show Lin normal at bust_right
 
     C_lin "你在看什么？歇了这么久？帮我磨一下这个莉莉丝吧。"
 
@@ -43,7 +45,7 @@ label W0:
 
     C_song "……………………我打算……退出宅艺研了。"
 
-    show Lin surprise
+    show Lin surprise at bust_center
 
     C_lin "诶……？"
 
@@ -51,7 +53,7 @@ label W0:
 
     C_lin "是因为上次的爬台吗？如果是因为咱们技艺不行，那就得赶紧来多加练啊！"
 
-    show Song angry
+    show Song angry at bust_center
 
     C_song "够了！你技练的再好有什么用？"
     C_song "这种唐氏活动到底哪里好玩了？"
@@ -67,7 +69,7 @@ label W0:
 
     C_lin "啊…"
 
-    show Lin normal
+    show Lin normal at bust_center
 
     C_lin "…………………"
 
@@ -109,7 +111,7 @@ label W0:
     "吐了口气，双手叉腰，把背大幅后仰。"
     "大概是一直坐在车上的缘故吧，腰际的骨头嘎嘎作响。"
 
-    show Ye normal at center
+    show Ye normal at bust_center
 
     C_ye "去放行李吧，别让梦拓等久了"
     C_ye "女生宿舍应该是在那边，我先过去了"
@@ -192,4 +194,6 @@ label W0:
     P "（那就让我，来成为学园偶像，拯救社团吧！（bushi））"
 
     # 主线任务：复兴飞梦。
+    call week_action
+
     jump W1

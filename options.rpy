@@ -1,4 +1,7 @@
 
+## 默认允许快进未读文本，否则新剧情按 Skip 会没反应。
+default preferences.skip_unseen = True
+
 
 ## This section contains information about how to build your project into
 ## distribution files.
