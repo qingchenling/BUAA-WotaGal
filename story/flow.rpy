@@ -5,6 +5,9 @@
 
 label week_action:
 
+    # 进选择界面之前先把快进关掉，否则选完地点会继续一路跳过去。
+    $ renpy.config.skipping = None
+
     if has_acted:
         return
 
@@ -40,6 +43,8 @@ label act_practice:
     "（抽 5 个，只能挑 2 个。）"
 
     while picks_left > 0:
+
+        $ renpy.config.skipping = None
 
         call screen practice_pick(options=options, picks_left=picks_left)
 
