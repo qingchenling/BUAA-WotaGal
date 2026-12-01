@@ -45,6 +45,7 @@ screen debug_menu():
             textbutton "技能表（60）" text_size 22 action Show("debug_skills")
             textbutton "变量快照" text_size 22 action Show("debug_stats")
             textbutton "跑周循环（第 2→4 周）" text_size 22 action [Hide("debug_menu"), Jump("week_loop")]
+            textbutton "学技小游戏（原型）" text_size 22 action [Hide("debug_menu"), Jump("mg_demo")]
             textbutton "关闭" text_size 22 action Hide("debug_menu")
 
 

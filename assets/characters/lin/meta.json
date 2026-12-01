@@ -1,0 +1,23 @@
+{
+  "size": [
+    431,
+    1200
+  ],
+  "bbox": [
+    0,
+    0,
+    431,
+    1200
+  ],
+  "head_center_y": 108,
+  "expressions": [
+    "normal",
+    "smile",
+    "laugh",
+    "angry",
+    "sad",
+    "shy",
+    "surprise",
+    "serious"
+  ]
+}
