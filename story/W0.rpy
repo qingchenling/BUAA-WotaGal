@@ -33,9 +33,11 @@ label W0:
     pause 0.4
 
     scene BG yongman with dissolve
+
     play music BGM6
     show Song normal at bust_left
     show Lin normal at bust_right
+    with bust_dissolve
 
     C_lin "你在看什么？歇了这么久？帮我磨一下这个莉莉丝吧。"
 
@@ -45,7 +47,7 @@ label W0:
 
     C_song "……………………我打算……退出宅艺研了。"
 
-    show Lin surprise at bust_center
+    show Lin surprise at bust_center with ease
 
     C_lin "诶……？"
 
@@ -53,7 +55,9 @@ label W0:
 
     C_lin "是因为上次的爬台吗？如果是因为咱们技艺不行，那就得赶紧来多加练啊！"
 
+    show Lin surprise at bust_right
     show Song angry at bust_center
+    with ease
 
     C_song "够了！你技练的再好有什么用？"
     C_song "这种唐氏活动到底哪里好玩了？"
@@ -65,11 +69,11 @@ label W0:
 
 # undo: 补齐动作声和跑步声后取消注释。
     # play sound [ActionSound, Run]
-    hide Song with dissolve
+    hide Song with bust_dissolve
 
     C_lin "啊…"
 
-    show Lin normal at bust_center
+    show Lin normal at bust_center with ease
 
     C_lin "…………………"
 
@@ -77,7 +81,7 @@ label W0:
 
     scene BG sky with fade
 
-    $ player_name = renpy.input("请输入你的名字：")
+    $ player_name = renpy.input("请输入你的名字：", screen="registration_input", pixel_width=560)
     $ player_name = player_name.strip()
 
     P "……"
@@ -111,12 +115,12 @@ label W0:
     "吐了口气，双手叉腰，把背大幅后仰。"
     "大概是一直坐在车上的缘故吧，腰际的骨头嘎嘎作响。"
 
-    show Ye normal at bust_center
+    show Ye normal at bust_center with bust_dissolve
 
     C_ye "去放行李吧，别让梦拓等久了"
     C_ye "女生宿舍应该是在那边，我先过去了"
 
-    hide Ye
+    hide Ye with bust_dissolve
 
     "小学时叶子便和我同班，我们在同一个初中，同一个高中，然后…进入了同一所大学。"
     "中学时叶子比我优秀得多，征文拿奖，学生会干部，是公认的学习机器。"

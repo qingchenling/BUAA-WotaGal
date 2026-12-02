@@ -3,87 +3,114 @@
 ## id="what"    接收 what_* 参数
 ## id="window"  接收 window_* 参数
 
+transform say_slide_in(old_widget=None, new_widget=None):
+    delay 0.32
+    subpixel True
+    new_widget
+    alpha 0.0
+    yoffset 72
+    easeout 0.32 alpha 1.0 yoffset 0
+
+transform say_slide_out(old_widget=None, new_widget=None):
+    delay 0.24
+    subpixel True
+    old_widget
+    alpha 1.0
+    yoffset 0
+    easein 0.24 alpha 0.0 yoffset 48
+    new_widget
+    alpha 1.0
+    yoffset 0
+
+
 screen say(who, what):
     window id "window":
-        xfill True
-        yalign 1.0
-        ysize 350
-        add "assets/say_bck.png":
-            xalign 0.5
-            yalign 0.5
-            xoffset 10
-            yoffset 10
-        add "assets/say_fnt.png":
-            xalign 0.5
-            yalign 0.5
+        style "say_window"
 
-        if who is not None:
-            add "assets/namebox.png":
-                xalign 0.25
-                yoffset 5
-            text who id "who":
-                xpos 0.28
-                ypos 0.04
-                size 36
+        fixed:
+            add "assets/ui/say_gradient.png":
+                xysize (1920, 320)
+                yalign 1.0
+
+            if who is not None:
+                fixed:
+                    xpos 350
+                    ypos 48
+                    xysize (396, 56)
+
+                    add "assets/ui/say_nameplate.png"
+
+                    text who id "who":
+                        style "say_who"
+                        font say_text_font
+                        size 36
+                        xpos 18
+                        yalign 0.5
+
+            text what id "what":
+                style "say_what"
                 font say_text_font
+                size 32
+                xpos 368
+                ypos (125 if who is not None else 100)
+                xsize 1296
 
-        text what id "what":
-            xpos 0.2
-            ypos 0.25
-            xsize 0.6
-            size 32
-            font say_text_font
+            hbox:
+                style_prefix "say_quick"
+                xalign 1.0
+                yalign 1.0
+                xoffset -28
+                yoffset -13
+                spacing 6
 
-    # 快捷菜单：原来用 yalign 1.0 会贴在屏幕最底边，只露出半行字，
-    # 鼠标很难点中。改成固定 ypos，往上提 26px 并加一条底色。
-    add Solid("#0b1c2bbb") xysize (1920, 46) ypos 1002
+                textbutton _("SAVE") action ShowMenu("save")
+                textbutton _("LOAD") action ShowMenu("load")
+                textbutton _("Q.SAVE") action QuickSave()
+                textbutton _("Q.LOAD") action QuickLoad()
 
-    hbox:
-        xalign 0.5
-        ypos 1010
-        spacing 18
+                null width 8
 
-        button:
-            action QuickSave()
+                textbutton _("AUTO") action Preference("auto-forward", "toggle")
+                textbutton _("SKIP") action Skip()
+                textbutton _("CONFIG") action ShowMenu("config")
 
-            text "Q.Save"
+                null width 8
 
-        button:
-            action QuickLoad()
+                textbutton _("TITLE") action MainMenu()
+                textbutton _("QUIT") action Quit()
 
-            text "Q.Load"
 
-        button:
-            action ShowMenu("save")
+## --------- Style ---------
 
-            text "Save"
+style say_window is window:
+    background None
+    padding (0, 0)
+    xfill True
+    ysize 320
+    yalign 1.0
 
-        button:
-            action ShowMenu("load")
+style say_who is default:
+    color "#d9edef"
+    outlines [(1, "#0b1728cc", 0, 1)]
 
-            text "Load"
+style say_what is default:
+    color "#edf4f7"
+    line_spacing 8
+    outlines [(1, "#0b1728dd", 0, 1)]
 
-        button:
-            action Preference("auto-forward", "toggle")
+style say_quick_button is button:
+    background None
+    hover_background Solid("#bde5ec24")
+    selected_background Solid("#bde5ec18")
+    selected_hover_background Solid("#bde5ec30")
+    padding (8, 4)
+    yminimum 36
 
-            text "Auto"
-
-        button:
-            action Skip()
-
-            text "Skip"
-
-        button:
-            action MainMenu()
-
-            text "Title"
-
-        button:
-            action Quit()
-
-            text "Quit"
-
-        button:
-            action ShowMenu("config")
-
-            text "Config"
+style say_quick_button_text is button_text:
+    size 27
+    color "#d6e0ec"
+    hover_color "#ffffff"
+    selected_color "#a8d8d9"
+    selected_hover_color "#cdf7f7"
+    insensitive_color "#91a0b0"
+    outlines [(1, "#0b1728dd", 0, 1)]

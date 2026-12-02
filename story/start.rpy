@@ -116,6 +116,8 @@ define P = Character("[player_name]")
 # 游戏在此开始。
 label start:
 
+    window auto
+
     if not persistent.secondPlay:
 
         "光不会熄灭。"

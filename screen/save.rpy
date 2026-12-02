@@ -1,88 +1,114 @@
 screen save():
     tag menu
-    use game_menu("SAVE"):
-        use file_slots
+    use game_menu("存档", "save", content_width=1664):
+        use file_slots("save")
+
 
 screen load():
     tag menu
-    use game_menu("LOAD"):
-        use file_slots
+    use game_menu("读档", "load", content_width=1664):
+        use file_slots("load")
 
-screen file_slots:
-    frame:
-        xfill True
-        yfill True
-        bottom_padding 50
 
-        grid 5 2:
-            xfill True
-            yfill True
-            spacing 10
+screen file_slots(mode):
 
-            for i in range(1, 11):
-                button:
-                    action FileAction(i)
-                    activate_sound btn_sound
-                    xfill True
-                    yfill True
-                    background Transform(
-                        "assets/save.png",
-                        fit="contain"
-                    )
-                    padding (10,10,10,10)
-
-                    text FileSlotName(i, 10, 'A', 'Q'):
-                        size 32
-                        font en_font
-                    text FileTime(i, format="%Y/%m/%d %H:%M"):
-                        xalign 1.0
-                        size 28
-                        font en_font
-
-                    add FileScreenshot(i):
-                        xalign 0.5
-                        ypos 48
-                        fit "contain"
-
-                    if not FileLoadable(i):
-                        text "NO DATA":
-                            xalign 0.5
-                            ypos 108
-                            size 42
-                            color "#555555"
-
-                    text FileSaveName(i):
-                        xfill True
-                        yalign 0.95
-                        size 32
+    $ can_save = mode == "save" and FilePageName() != "a"
 
     hbox:
-        yalign 1.0
-        ysize 30
-        xalign 1.0
-        xfill True
-        box_align True
-        spacing 20
+        style_prefix "wota_chip"
+        xalign 0.5
+        spacing 8
 
-        style_prefix "save_buttons"
+        textbutton "‹" action FilePagePrevious() xsize 48
+        textbutton "A" action FilePage("auto") xsize 48 alt "自动存档"
+        textbutton "Q" action FilePage("quick") xsize 48 alt "快速存档"
+        for page in range(1, 6):
+            textbutton str(page) action FilePage(page) xsize 48
+        textbutton "›" action FilePageNext(5) xsize 48
 
-        textbutton "<" action FilePagePrevious()
-        textbutton "A" action FilePage("auto")
-        textbutton "Q" action FilePage("quick")
-        for i in range(1, 6):
-            textbutton "[i]" action FilePage(i)
-        textbutton ">" action FilePageNext(5)
+    key "save_page_prev" action FilePagePrevious()
+    key "save_page_next" action FilePageNext(5)
 
-        key "save_page_prev" action FilePagePrevious()
-        key "save_page_next" action FilePageNext(5)
+    grid 5 2:
+        ypos 71
+        spacing 16
+
+        for slot in range(1, 11):
+            use wota_file_slot(slot, mode, can_save)
+
+
+screen wota_file_slot(slot, mode, can_save):
+
+    $ filled = FileLoadable(slot)
+    $ screenshot = FileScreenshot(slot, empty=False) if filled else False
+
+    button:
+        style "wota_slot_button"
+        action (FileSave(slot) if mode == "save" else FileLoad(slot))
+
+        fixed:
+            text ("档位 " + FileSlotName(slot, 10, "A", "Q")):
+                style "wota_slot_number"
+                pos (2, 1)
+
+            fixed:
+                pos (0, 38)
+                xysize (294, 166)
+
+                add Frame("assets/ui/wota/empty.png", 24, 24) xysize (294, 166)
+
+                if screenshot:
+                    add Transform(screenshot, xysize=(286, 158), fit="cover"):
+                        align (0.5, 0.5)
+                else:
+                    add "assets/ui/wota/empty_slot.png":
+                        xysize (68, 68)
+                        align (0.5, 0.5)
+
+            if filled:
+                text (FileSaveName(slot) or "未命名存档"):
+                    style "wota_slot_title"
+                    pos (2, 211)
+                    xmaximum 290
+                    substitute False
+
+                text FileTime(slot, format="%Y.%m.%d  %H:%M"):
+                    style "wota_slot_time"
+                    pos (2, 257)
+            else:
+                text "空档位":
+                    style "wota_slot_empty"
+                    pos (2, 211)
+
+                if can_save:
+                    text "点击存档":
+                        style "wota_slot_time"
+                        pos (2, 257)
 
 
 ## --------- Style ---------
 
-style save_buttons_button:
-    yfill True
+style wota_slot_button is button:
+    background Frame("assets/ui/wota/card.png", 26, 26)
+    hover_background Frame("assets/ui/wota/hover.png", 26, 26)
+    selected_background Frame("assets/ui/wota/selected.png", 26, 26)
+    selected_hover_background Frame("assets/ui/wota/hover.png", 26, 26)
+    xysize (320, 306)
+    padding (13, 12, 13, 12)
+    activate_sound btn_sound
 
-style save_buttons_button_text:
-    size 36
-    color "#ffffff"
-    hover_color "#ffcc00"
+style wota_slot_number is default:
+    size 22
+    color "#B8EEDE"
+
+style wota_slot_title is default:
+    size 25
+    color "#F2ECFC"
+
+style wota_slot_empty is default:
+    size 25
+    color "#ACBBDD"
+
+style wota_slot_time is default:
+    size 18
+    color "#9EAFD0"

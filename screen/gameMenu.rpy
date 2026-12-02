@@ -1,215 +1,115 @@
-## 子菜单布局
-## 由其他 screen 调用
+## 设置、存档与读档共用的菜单布局
 
-default menu_hover = ""
+screen game_menu(title, page, content_width=1306):
 
-screen game_menu(title):
+    add "assets/ui/wota/backdrop.jpg"
 
-    add "#123456"
-
-    ## 系统变量 main_menu
     if main_menu:
         key "game_menu" action Return()
 
-    frame:
-        xfill True
-        ysize 100
-        background "#00aadd"
-        
-        text title:
-            yoffset -42
-            size 120
+    add "assets/ui/wota/lightsticks.png" pos (120, 74)
+    text "光轨" style "wota_brand" pos (215, 77)
+    text "WOTA" style "wota_brand_mark" pos (217, 130)
 
-        frame:
-            background "#ffffff"
-            xfill True
-            ysize 4
-            yalign 1.0
+    text title:
+        style "wota_page_title"
+        xalign 0.5
+        ypos 65
 
-    frame:
-        xfill True
-        yfill True
-        padding (30,150,30,150)
-        
+    add Solid("#A0DCD665") xalign 0.5 ypos 147 xysize (content_width, 1)
+
+    fixed:
+        xalign 0.5
+        ypos 170
+        xysize (content_width, 700)
         transclude
 
-    frame:
-        xfill True
-        yalign 1.0
-        ysize 150
-        left_padding 100
-        right_padding 50
-        background "assets/gameMenu.png"
+    add "assets/ui/wota/stage-rail.png" xalign 0.5 ypos 900
 
-        hbox:
-            xfill True
-            box_align 0.5
-            yalign 0.5
-            spacing 190
+    hbox:
+        xalign 0.5
+        ypos 926
+        spacing 8
 
-            style_prefix "gameMenu_list"
-            
-            button:
-                action ShowMenu("save")
-                activate_sound btn_sound
+        if not main_menu:
+            use wota_stage_button("存档", "mint", ShowMenu("save"), page == "save")
 
-                hovered SetVariable("menu_hover", "save")
-                unhovered SetVariable("menu_hover", "")
+        use wota_stage_button("读档", "lilac", ShowMenu("load"), page == "load")
+        use wota_stage_button("设置", "pink", ShowMenu("config"), page == "config")
 
-                vbox:
-                    text "Save" style "gameMenu_e":
-                        color ("#b3c0f5" if menu_hover == "save" else "#899de3")
-                        outlines (
-                            [(1, "#b3c0f5aa", 0, 0)]
-                            if menu_hover == "save"
-                            else [(1, "#00000000", 0, 0)]
-                        )
+        if not main_menu:
+            use wota_stage_button("主菜单", "peach", MainMenu())
 
-                    text "存档" style "gameMenu_c":
-                        color ("#b3c0f5" if menu_hover == "save" else "#899de3")
-                        outlines (
-                            [(1, "#b3c0f5aa", 0, 0)]
-                            if menu_hover == "save"
-                            else [(1, "#00000000", 0, 0)]
-                        )
+        use wota_stage_button("退出游戏", "blue", Quit())
+        use wota_stage_button(("返回主菜单" if main_menu else "返回游戏"), "gold", Return())
 
 
-            button:
-                action ShowMenu("load")
-                activate_sound btn_sound
+screen wota_stage_button(caption, tint, command, active=False):
 
-                hovered SetVariable("menu_hover", "load")
-                unhovered SetVariable("menu_hover", "")
+    button:
+        style "wota_stage_button"
+        action command
+        selected active
+        alt caption
 
-                vbox:
-                    text "Load" style "gameMenu_e":
-                        color ("#a0efbc" if menu_hover == "load" else "#73de9a")
-                        outlines (
-                            [(1, "#a0efbcaa", 0, 0)]
-                            if menu_hover == "load"
-                            else [(1, "#00000000", 0, 0)]
-                        )
+        vbox:
+            align (0.5, 0.5)
+            spacing 0
 
-                    text "读档" style "gameMenu_c":
-                        color ("#a0efbc" if menu_hover == "load" else "#73de9a")
-                        outlines (
-                            [(1, "#a0efbcaa", 0, 0)]
-                            if menu_hover == "load"
-                            else [(1, "#00000000", 0, 0)]
-                        )
+            add ("assets/ui/wota/stick-" + tint + ".png"):
+                xalign 0.5
+                alpha (1.0 if active else 0.68)
 
-
-            button:
-                action ShowMenu("config")
-                activate_sound btn_sound
-
-                hovered SetVariable("menu_hover", "config")
-                unhovered SetVariable("menu_hover", "")
-
-                vbox:
-                    text "Config" style "gameMenu_e":
-                        color ("#f08fb6" if menu_hover == "config" else "#d95c8f")
-                        outlines (
-                            [(1, "#f08fb6aa", 0, 0)]
-                            if menu_hover == "config"
-                            else [(1, "#00000000", 0, 0)]
-                        )
-
-                    text "设置" style "gameMenu_c":
-                        color ("#f08fb6" if menu_hover == "config" else "#d95c8f")
-                        outlines (
-                            [(1, "#f08fb6aa", 0, 0)]
-                            if menu_hover == "config"
-                            else [(1, "#00000000", 0, 0)]
-                        )
-
-
-            button:
-                action MainMenu()
-                activate_sound btn_sound
-
-                hovered SetVariable("menu_hover", "title")
-                unhovered SetVariable("menu_hover", "")
-
-                vbox:
-                    text "Title" style "gameMenu_e":
-                        color ("#f3dfab" if menu_hover == "title" else "#e2c982")
-                        outlines (
-                            [(1, "#f3dfabaa", 0, 0)]
-                            if menu_hover == "title"
-                            else [(1, "#00000000", 0, 0)]
-                        )
-
-                    text "主菜单" style "gameMenu_c":
-                        color ("#f3dfab" if menu_hover == "title" else "#e2c982")
-                        outlines (
-                            [(1, "#f3dfabaa", 0, 0)]
-                            if menu_hover == "title"
-                            else [(1, "#00000000", 0, 0)]
-                        )
-
-
-            button:
-                action Quit()
-                activate_sound btn_sound
-
-                hovered SetVariable("menu_hover", "quit")
-                unhovered SetVariable("menu_hover", "")
-
-                vbox:
-                    text "Quit" style "gameMenu_e":
-                        color ("#d4a8f0" if menu_hover == "quit" else "#b576df")
-                        outlines (
-                            [(1, "#d4a8f0aa", 0, 0)]
-                            if menu_hover == "quit"
-                            else [(1, "#00000000", 0, 0)]
-                        )
-
-                    text "退出游戏" style "gameMenu_c":
-                        color ("#d4a8f0" if menu_hover == "quit" else "#b576df")
-                        outlines (
-                            [(1, "#d4a8f0aa", 0, 0)]
-                            if menu_hover == "quit"
-                            else [(1, "#00000000", 0, 0)]
-                        )
-
-
-            button:
-                action Return()
-                activate_sound btn_sound
-
-                hovered SetVariable("menu_hover", "back")
-                unhovered SetVariable("menu_hover", "")
-
-                vbox:
-                    text "Back" style "gameMenu_e":
-                        color ("#9ee7ef" if menu_hover == "back" else "#73d2de")
-                        outlines (
-                            [(1, "#9ee7efaa", 0, 0)]
-                            if menu_hover == "back"
-                            else [(1, "#00000000", 0, 0)]
-                        )
-
-                    text "返回游戏" style "gameMenu_c":
-                        color ("#9ee7ef" if menu_hover == "back" else "#73d2de")
-                        outlines (
-                            [(1, "#9ee7efaa", 0, 0)]
-                            if menu_hover == "back"
-                            else [(1, "#00000000", 0, 0)]
-                        )
+            text caption style "wota_stage_label"
 
 
 ## --------- Style ---------
 
-style gameMenu_list_button:
-    xsize 120
+style wota_brand is default:
+    font say_text_font
+    size 50
+    color "#F5F1FC"
 
-style gameMenu_e:
-    xalign 0.5
-    size 42
-    kerning 3
+style wota_brand_mark is default:
+    size 20
+    kerning 4
+    color "#A6E5D9"
 
-style gameMenu_c:
+style wota_page_title is default:
+    font say_text_font
+    size 61
+    color "#F8F3FF"
+
+style wota_stage_button is button:
+    background None
+    hover_background Frame("assets/ui/wota/hover.png", 26, 26)
+    selected_background Frame("assets/ui/wota/selected.png", 26, 26)
+    selected_hover_background Frame("assets/ui/wota/selected.png", 26, 26)
+    xysize (174, 89)
+    padding (0, 0)
+    activate_sound btn_sound
+
+style wota_stage_label is button_text:
+    font say_text_font
+    size 27
+    color "#E1E9FD"
+    hover_color "#FFFFFF"
+    selected_color "#BEFAEC"
     xalign 0.5
-    size 24
-    kerning 5
+
+style wota_chip_button is button:
+    background Frame("assets/ui/wota/chip.png", 24, 24)
+    hover_background Frame("assets/ui/wota/hover.png", 26, 26)
+    selected_background Frame("assets/ui/wota/selected.png", 26, 26)
+    selected_hover_background Frame("assets/ui/wota/selected.png", 26, 26)
+    padding (14, 0)
+    ysize 48
+    activate_sound btn_sound
+
+style wota_chip_button_text is button_text:
+    size 22
+    color "#DDE5F8"
+    hover_color "#FFFFFF"
+    selected_color "#BEFAEC"
+    insensitive_color "#8898B8"
+    align (0.5, 0.5)

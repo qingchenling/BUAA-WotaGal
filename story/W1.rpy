@@ -62,7 +62,7 @@ label W1:
 # undo: 若启用初见林若 CG，此处切回剧场背景。
     # scene BG yongman
 
-    show Lin serious at bust_center
+    show Lin serious at bust_center with bust_dissolve
 
     C_lin "新人？"
 
@@ -151,18 +151,18 @@ label W1:
     # play sound ActionSound
     # play music BGM2
 
-    show Lin serious at bust_center
+    show Lin serious at bust_center with bust_dissolve
 
     C_lin "练的怎么样了"
 
     P "我觉得已经掌握了，来吧"
 
-    hide Lin
+    hide Lin with bust_dissolve
 
     "我将两棒交叉放在身体侧上方，腰部发力，像打高尔夫一样将双手甩到了身体的另一侧。"
     "镜中的光弧已极其顺畅，我沉浸在发力的感觉中。"
 
-    show Lin serious at bust_center
+    show Lin serious at bust_center with bust_dissolve
 
     C_lin "停一下"
 
@@ -190,19 +190,21 @@ label W1:
     C_lin "练习的时候就算了，打的时候别老盯着镜子，眼神要看向你发力的方向"
     C_lin "再来"
 
-    hide Lin
+    hide Lin with bust_dissolve
 
     "双腿站开，按照她说的发力方式做，明显感觉发力更加顺畅了。"
 
-    show Lin serious at bust_center
+    show Lin serious at bust_center with bust_dissolve
 
     C_lin "不对，等我给你录一下"
+
+    show Lin serious at bust_right with ease
 
     "她支起了一个三脚架，放上手机。"
 
     P "呃……"
 
-    show Lin normal at bust_center
+    show Lin normal at bust_right
 
     C_lin "没事，又不往外发，照着自己的视频纠错是技艺提升最快的路子"
     C_lin "好了，开始录了"
@@ -211,7 +213,7 @@ label W1:
 
     "我选择妥协，回想一遍刚才说的所有的技巧，按心中完美的光弧发力。"
 
-    show Lin serious at bust_center
+    show Lin serious at bust_center with ease
 
     C_lin "行了，来看"
 
@@ -229,7 +231,7 @@ label W1:
 
     scene BG yongman with fade
     # play music BGM1
-    show Lin normal at bust_center
+    show Lin normal at bust_center with bust_dissolve
 
     C_lin "时间不早了，来录歌吧"
 
@@ -268,7 +270,7 @@ label W1:
 
     "结果到了周常活动结束，舞蹈房还是只有我们两个人。"
 
-    show Lin normal at bust_center
+    show Lin normal at bust_center with bust_dissolve
 
     C_lin "就在这里分开吧"
 
@@ -295,7 +297,7 @@ label W1:
     P "好嘞"
 
     # play sound ActionSound
-    hide Lin
+    hide Lin with bust_dissolve
 
     "分开之后，我的内心依然激动不已。这是我第一次接触社团一类，还是wota这样，既帅气，又实用，还让我十分感兴趣的艺术类。"
 

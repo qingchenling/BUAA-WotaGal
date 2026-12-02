@@ -1,36 +1,34 @@
 ## 视觉规范
 ##
 ## 1. 背景一律「铺满不留缝」：fit="cover" 按 1920x1080 等比放大裁切。
-## 2. 日常对话用半身像：zoom 放大后以画面顶部为锚点，腿被屏幕裁掉。
+## 2. 日常对话用半身像，等比缩放并以屏幕下沿的裁切点为锚。
 ## 3. 说话的人高亮：config.speaking_attribute 会给正在说话的角色临时加一个
 ##    属性（这里叫 focus），对应的图用 BrightnessMatrix 提亮。
 
 define config.speaking_attribute = "focus"
+define bust_dissolve = Dissolve(0.28)
 
 ## 半身像位置
-## zoom 1.5：立绘 980 → 1470，比屏幕高 390，所以腿被裁掉，只留头部与上半身。
-## yanchor 0 表示以图片顶部对齐（裁下半身而不是裁头）。
-## ypos 405 的来历：头顶在原图 y≈0，头部高度约 180，乘 1.5 是 270，
-## 头中心 = 405 + 135 = 540，正好落在 1080 高的屏幕中线。
-## 想让头整体上移/下移，只改 ypos，公式：ypos = 540 - 135 = 405 为居中。
+## 将立绘原图约 46% 高度处固定在屏幕下沿，缩放时保持同一裁切位置。
+## 980px 高的立绘以 1.8 倍显示时，屏内约可见 811px，接近四分之三屏。
 
 transform bust_left:
-    zoom 1.5
+    zoom 1.8
     xalign 0.22
-    ypos 405
-    yanchor 0.0
+    ypos 1.0
+    yanchor 0.46
 
 transform bust_center:
-    zoom 1.5
+    zoom 1.8
     xalign 0.5
-    ypos 405
-    yanchor 0.0
+    ypos 1.0
+    yanchor 0.46
 
 transform bust_right:
-    zoom 1.5
+    zoom 1.8
     xalign 0.78
-    ypos 405
-    yanchor 0.0
+    ypos 1.0
+    yanchor 0.46
 
 
 ## 说话时的提亮版本

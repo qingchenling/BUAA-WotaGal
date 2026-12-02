@@ -1,6 +1,12 @@
 
 init python:
     gui.init(1920, 1080)
+    renpy.add_layer("dialogue", below="screens", sticky=False)
+    config.context_clear_layers.append("dialogue")
+
+define config.say_layer = "dialogue"
+define 10 config.window_show_transition = {"dialogue": say_slide_in, None: Pause(0.32)}
+define 10 config.window_hide_transition = {"dialogue": say_slide_out, None: Pause(0.24)}
 
 
 define config.enter_transition = Dissolve(0.4)
