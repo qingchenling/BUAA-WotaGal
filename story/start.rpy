@@ -43,7 +43,7 @@ define OP = "assets/op.mp4"
 ## Characters
 
 # 差分编号见 docs/start.md。以下按剧本已有的出场标记预留立绘。
-define C_lin = Character("林若")
+define C_lin = Character("林若", show_portrait=Transform("Lin normal", crop=(115, 0, 235, 256)))
 image Lin normal = "assets/characters/lin_normal.png"
 image Lin surprise = "assets/characters/lin_normal.png"
 image Lin serious = "assets/characters/lin_normal.png"
@@ -55,7 +55,7 @@ define C_song = Character("宋柯")
 image Song normal = Placeholder("boy")
 image Song angry = Placeholder("boy")
 
-define C_ye = Character("叶子")
+define C_ye = Character("叶子", show_portrait=Transform("Ye normal", crop=(64, 0, 235, 256)))
 image Ye normal = "assets/characters/ye_normal.png"
 image Ye shy = "assets/characters/ye_normal.png"
 image Ye happy = "assets/characters/ye_normal.png"

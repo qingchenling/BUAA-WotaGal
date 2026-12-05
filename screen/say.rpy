@@ -3,6 +3,13 @@
 ## id="what"    接收 what_* 参数
 ## id="window"  接收 window_* 参数
 
+init python:
+    def remember_say_portrait():
+        # 对话界面会随每句对白重建，上一轮是否显示立绘由当前游戏上下文记录。
+        portrait = renpy.get_widget("say", "portrait", layer=config.say_layer)
+        renpy.context().say_portrait_visible = portrait is not None
+
+
 transform say_slide_in(old_widget=None, new_widget=None):
     delay 0.32
     subpixel True
@@ -23,7 +30,32 @@ transform say_slide_out(old_widget=None, new_widget=None):
     yoffset 0
 
 
-screen say(who, what):
+transform say_portrait_enter:
+    subpixel True
+    alpha 0.0
+    yoffset 32
+    easeout 0.3 alpha 1.0 yoffset 0
+
+transform say_quick_fade:
+    alpha 0.0
+
+    on appear:
+        alpha 1.0
+
+    on show:
+        easeout 0.18 alpha 1.0
+
+    on hide:
+        easeout 0.18 alpha 0.0
+
+
+screen say(who, what, portrait=None):
+    default portrait_enters = not getattr(renpy.context(), "say_portrait_visible", False)
+    default quick_hovered = (
+        0 <= renpy.get_mouse_pos()[0] < 1920
+        and 760 <= renpy.get_mouse_pos()[1] < 1080
+    )
+
     window id "window":
         style "say_window"
 
@@ -32,9 +64,16 @@ screen say(who, what):
                 xysize (1920, 320)
                 yalign 1.0
 
+            if portrait is not None:
+                add portrait id "portrait":
+                    at ([say_portrait_enter] if portrait_enters else [])
+                    xpos 86
+                    yalign 1.0
+                    zoom 1.25
+
             if who is not None:
                 fixed:
-                    xpos 350
+                    xpos 416
                     ypos 48
                     xysize (396, 56)
 
@@ -51,33 +90,40 @@ screen say(who, what):
                 style "say_what"
                 font say_text_font
                 size 32
-                xpos 368
-                ypos (125 if who is not None else 100)
-                xsize 1296
+                xpos 434
+                ypos 125
+                xsize 1230
 
-            hbox:
-                style_prefix "say_quick"
-                xalign 1.0
-                yalign 1.0
-                xoffset -28
-                yoffset -13
-                spacing 6
+            mousearea:
+                xfill True
+                yfill True
+                hovered SetScreenVariable("quick_hovered", True)
+                unhovered SetScreenVariable("quick_hovered", False)
 
-                textbutton _("SAVE") action ShowMenu("save")
-                textbutton _("LOAD") action ShowMenu("load")
-                textbutton _("Q.SAVE") action QuickSave()
-                textbutton _("Q.LOAD") action QuickLoad()
+            showif quick_hovered:
+                hbox at say_quick_fade:
+                    style_prefix "say_quick"
+                    xalign 1.0
+                    yalign 1.0
+                    xoffset -28
+                    yoffset -13
+                    spacing 6
 
-                null width 8
+                    textbutton _("SAVE") action ShowMenu("save")
+                    textbutton _("LOAD") action ShowMenu("load")
+                    textbutton _("Q.SAVE") action QuickSave()
+                    textbutton _("Q.LOAD") action QuickLoad()
 
-                textbutton _("AUTO") action Preference("auto-forward", "toggle")
-                textbutton _("SKIP") action Skip()
-                textbutton _("CONFIG") action ShowMenu("config")
+                    null width 8
 
-                null width 8
+                    textbutton _("AUTO") action Preference("auto-forward", "toggle")
+                    textbutton _("SKIP") action Skip()
+                    textbutton _("CONFIG") action ShowMenu("config")
 
-                textbutton _("TITLE") action MainMenu()
-                textbutton _("QUIT") action Quit()
+                    null width 8
+
+                    textbutton _("TITLE") action MainMenu()
+                    textbutton _("QUIT") action Quit()
 
 
 ## --------- Style ---------

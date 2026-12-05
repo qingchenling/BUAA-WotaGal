@@ -6,6 +6,9 @@ define config.window_icon = None
 
 define config.default_language = "schinese"
 
+init 10 python:
+    config.start_interact_callbacks.append(remember_say_portrait)
+
 ## 存档缩略图
 define config.thumbnail_height = 540
 define config.thumbnail_width = 860
