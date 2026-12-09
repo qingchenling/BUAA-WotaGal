@@ -1,0 +1,19 @@
+# 启动器（本地编译的，不进版本库）
+启动WOTA.exe
+*.lnk
+
+# Ren'Py 运行时产物
+cache/
+saves/
+*.rpyc
+*.rpyb
+*.rpymc
+log.txt
+traceback.txt
+errors.txt
+lint.txt
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
