@@ -15,7 +15,7 @@ transform say_slide_in(old_widget=None, new_widget=None):
     subpixel True
     new_widget
     alpha 0.0
-    yoffset 72
+    yoffset 56
     easeout 0.32 alpha 1.0 yoffset 0
 
 transform say_slide_out(old_widget=None, new_widget=None):
@@ -24,7 +24,7 @@ transform say_slide_out(old_widget=None, new_widget=None):
     old_widget
     alpha 1.0
     yoffset 0
-    easein 0.24 alpha 0.0 yoffset 48
+    easein 0.24 alpha 0.0 yoffset 40
     new_widget
     alpha 1.0
     yoffset 0
@@ -33,8 +33,17 @@ transform say_slide_out(old_widget=None, new_widget=None):
 transform say_portrait_enter:
     subpixel True
     alpha 0.0
-    yoffset 32
+    yoffset 28
     easeout 0.3 alpha 1.0 yoffset 0
+
+
+image dialogue_ctc:
+    Transform("assets/ui/lightrail/ctc_stick.png", xysize=(34, 34))
+    alpha 1.0
+    ease 0.65 alpha 0.55
+    ease 0.65 alpha 1.0
+    repeat
+
 
 transform say_quick_fade:
     alpha 0.0
@@ -51,47 +60,45 @@ transform say_quick_fade:
 
 screen say(who, what, portrait=None):
     default portrait_enters = not getattr(renpy.context(), "say_portrait_visible", False)
-    default quick_hovered = (
-        0 <= renpy.get_mouse_pos()[0] < 1920
-        and 760 <= renpy.get_mouse_pos()[1] < 1080
-    )
+    default quick_hovered = False
 
     window id "window":
         style "say_window"
 
         fixed:
-            add "assets/ui/say_gradient.png":
-                xysize (1920, 320)
+            add Transform("assets/ui/lightrail/say_veil.png", alpha=persistent.say_opacity):
+                xysize (1920, 350)
                 yalign 1.0
 
             if portrait is not None:
                 add portrait id "portrait":
                     at ([say_portrait_enter] if portrait_enters else [])
-                    xpos 86
+                    xpos 82
                     yalign 1.0
                     zoom 1.25
 
             if who is not None:
                 fixed:
-                    xpos 416
-                    ypos 48
-                    xysize (396, 56)
-
-                    add "assets/ui/say_nameplate.png"
+                    xpos 426
+                    ypos 52
+                    xysize (440, 74)
 
                     text who id "who":
                         style "say_who"
                         font say_text_font
-                        size 36
-                        xpos 18
-                        yalign 0.5
+                        size 40
+                        xpos 8
+                        ypos 2
+
+                    add "assets/ui/lightrail/say_name_wisp.png":
+                        pos (0, 44)
 
             text what id "what":
                 style "say_what"
                 font say_text_font
-                size 32
+                size 33
                 xpos 434
-                ypos 125
+                ypos 138
                 xsize 1230
 
             mousearea:
@@ -105,22 +112,22 @@ screen say(who, what, portrait=None):
                     style_prefix "say_quick"
                     xalign 1.0
                     yalign 1.0
-                    xoffset -28
-                    yoffset -13
-                    spacing 6
+                    xoffset -34
+                    yoffset -14
+                    spacing 4
 
                     textbutton _("SAVE") action ShowMenu("save")
                     textbutton _("LOAD") action ShowMenu("load")
                     textbutton _("Q.SAVE") action QuickSave()
                     textbutton _("Q.LOAD") action QuickLoad()
 
-                    null width 8
+                    null width 10
 
                     textbutton _("AUTO") action Preference("auto-forward", "toggle")
                     textbutton _("SKIP") action Skip()
                     textbutton _("CONFIG") action ShowMenu("config")
 
-                    null width 8
+                    null width 10
 
                     textbutton _("TITLE") action MainMenu()
                     textbutton _("QUIT") action Quit()
@@ -132,31 +139,33 @@ style say_window is window:
     background None
     padding (0, 0)
     xfill True
-    ysize 320
+    ysize 350
     yalign 1.0
 
 style say_who is default:
-    color "#d9edef"
-    outlines [(1, "#0b1728cc", 0, 1)]
+    color "#f6fbff"
+    outlines [(2, "#091326cc", 0, 1)]
 
 style say_what is default:
-    color "#edf4f7"
-    line_spacing 8
-    outlines [(1, "#0b1728dd", 0, 1)]
+    color "#f2f7fb"
+    line_spacing 10
+    outlines [(2, "#081224dd", 0, 1)]
 
 style say_quick_button is button:
     background None
-    hover_background Solid("#bde5ec24")
-    selected_background Solid("#bde5ec18")
-    selected_hover_background Solid("#bde5ec30")
-    padding (8, 4)
-    yminimum 36
+    hover_background Solid("#7ff0e620")
+    selected_background Solid("#7ff0e616")
+    selected_hover_background Solid("#7ff0e62c")
+    padding (9, 4)
+    yminimum 34
 
 style say_quick_button_text is button_text:
-    size 27
-    color "#d6e0ec"
+    font en_font
+    size 21
+    kerning 1
+    color "#c8d8e8cc"
     hover_color "#ffffff"
-    selected_color "#a8d8d9"
-    selected_hover_color "#cdf7f7"
-    insensitive_color "#91a0b0"
-    outlines [(1, "#0b1728dd", 0, 1)]
+    selected_color "#7ff0e6"
+    selected_hover_color "#c4fcf7"
+    insensitive_color "#7c8ca0"
+    outlines [(1, "#081224dd", 0, 1)]

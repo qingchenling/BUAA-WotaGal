@@ -1,115 +1,140 @@
-## 设置、存档与读档共用的菜单布局
+## 设置、存档与读档共用的菜单布局（统一顶栏 + 统一底部光轨导航栏）
 
-screen game_menu(title, page, content_width=1306):
+screen game_menu(title, page, content_width=1500, subtitle="", watermark=""):
 
-    add "assets/ui/wota/backdrop.jpg"
+    add "assets/ui/lightrail/menu_backdrop.jpg"
 
     if main_menu:
         key "game_menu" action Return()
 
-    add "assets/ui/wota/lightsticks.png" pos (120, 74)
-    text "光轨" style "wota_brand" pos (215, 77)
-    text "WOTA" style "wota_brand_mark" pos (217, 130)
+    if watermark:
+        text watermark:
+            style "lr_menu_watermark"
+            xalign 0.96
+            ypos -22
 
-    text title:
-        style "wota_page_title"
-        xalign 0.5
-        ypos 65
+    # ---------------- 统一顶栏 ----------------
+    hbox:
+        pos (78, 42)
+        spacing 16
 
-    add Solid("#A0DCD665") xalign 0.5 ypos 147 xysize (content_width, 1)
+        text "光轨" style "lr_brand_cn"
 
+        vbox:
+            yalign 0.56
+            spacing 0
+            text "DAHUO" style "lr_brand_en"
+            text "LIGHT" style "lr_brand_en"
+
+        text "✦" style "lr_brand_star"
+
+        text title style "lr_page_title"
+
+        if subtitle:
+            text subtitle style "lr_page_subtitle"
+
+    add Solid("#e6e0fa7a") pos (0, 128) xysize (560, 1)
+
+    # ---------------- 主内容区 ----------------
     fixed:
         xalign 0.5
-        ypos 170
-        xysize (content_width, 700)
+        ypos 164
+        xysize (content_width, 760)
         transclude
 
-    add "assets/ui/wota/stage-rail.png" xalign 0.5 ypos 900
-
+    # ---------------- 统一底部光轨导航栏 ----------------
     hbox:
         xalign 0.5
-        ypos 926
-        spacing 8
+        ypos 992
+        spacing 14
 
         if not main_menu:
-            use wota_stage_button("存档", "mint", ShowMenu("save"), page == "save")
+            use lr_bottom_nav_button("存档", ShowMenu("save"), page == "save")
+            text "·" style "lr_nav_dot"
 
-        use wota_stage_button("读档", "lilac", ShowMenu("load"), page == "load")
-        use wota_stage_button("设置", "pink", ShowMenu("config"), page == "config")
+        use lr_bottom_nav_button("读档", ShowMenu("load"), page == "load")
+        text "·" style "lr_nav_dot"
+
+        use lr_bottom_nav_button("设置", ShowMenu("config"), page == "config")
+        text "·" style "lr_nav_dot"
 
         if not main_menu:
-            use wota_stage_button("主菜单", "peach", MainMenu())
+            use lr_bottom_nav_button("主菜单", MainMenu())
+            text "·" style "lr_nav_dot"
 
-        use wota_stage_button("退出游戏", "blue", Quit())
-        use wota_stage_button(("返回主菜单" if main_menu else "返回游戏"), "gold", Return())
+        use lr_bottom_nav_button("退出游戏", Quit())
+        text "·" style "lr_nav_dot"
+
+        use lr_bottom_nav_button(("返回主菜单" if main_menu else "返回游戏"), Return())
 
 
-screen wota_stage_button(caption, tint, command, active=False):
+screen lr_bottom_nav_button(caption, command, active=False):
 
     button:
-        style "wota_stage_button"
+        style "lr_nav_button"
         action command
         selected active
         alt caption
 
-        vbox:
-            align (0.5, 0.5)
-            spacing 0
-
-            add ("assets/ui/wota/stick-" + tint + ".png"):
-                xalign 0.5
-                alpha (1.0 if active else 0.68)
-
-            text caption style "wota_stage_label"
+        text caption style "lr_nav_label"
 
 
 ## --------- Style ---------
 
-style wota_brand is default:
-    font say_text_font
-    size 50
-    color "#F5F1FC"
+style lr_menu_watermark is default:
+    font en_font
+    size 180
+    kerning 6
+    color "#ffffff1a"
 
-style wota_brand_mark is default:
+style lr_brand_cn is default:
+    size 58
+    color "#fcf8ff"
+    outlines [(1, "#0a1226aa", 0, 1)]
+    yalign 0.5
+
+style lr_brand_en is default:
+    font en_font
+    size 17
+    kerning 2
+    color "#c8daeecc"
+
+style lr_brand_star is default:
     size 20
-    kerning 4
-    color "#A6E5D9"
+    color "#ffe8b8e0"
+    yalign 0.55
 
-style wota_page_title is default:
-    font say_text_font
-    size 61
-    color "#F8F3FF"
+style lr_page_title is default:
+    size 44
+    color "#faf6ff"
+    outlines [(1, "#0a1226aa", 0, 1)]
+    yalign 0.52
 
-style wota_stage_button is button:
+style lr_page_subtitle is default:
+    font en_font
+    size 20
+    kerning 3
+    color "#c0d0e6bb"
+    yalign 0.66
+
+style lr_nav_button is button:
     background None
-    hover_background Frame("assets/ui/wota/hover.png", 26, 26)
-    selected_background Frame("assets/ui/wota/selected.png", 26, 26)
-    selected_hover_background Frame("assets/ui/wota/selected.png", 26, 26)
-    xysize (174, 89)
+    hover_background "assets/ui/lightrail/nav_hover.png"
+    selected_background "assets/ui/lightrail/nav_active.png"
+    selected_hover_background "assets/ui/lightrail/nav_active.png"
+    xysize (180, 64)
     padding (0, 0)
     activate_sound btn_sound
 
-style wota_stage_label is button_text:
-    font say_text_font
+style lr_nav_label is button_text:
     size 27
-    color "#E1E9FD"
-    hover_color "#FFFFFF"
-    selected_color "#BEFAEC"
-    xalign 0.5
+    color "#cddaf0cc"
+    hover_color "#ffffff"
+    selected_color "#ffffff"
+    align (0.5, 0.42)
+    outlines [(1, "#081224cc", 0, 1)]
 
-style wota_chip_button is button:
-    background Frame("assets/ui/wota/chip.png", 24, 24)
-    hover_background Frame("assets/ui/wota/hover.png", 26, 26)
-    selected_background Frame("assets/ui/wota/selected.png", 26, 26)
-    selected_hover_background Frame("assets/ui/wota/selected.png", 26, 26)
-    padding (14, 0)
-    ysize 48
-    activate_sound btn_sound
-
-style wota_chip_button_text is button_text:
-    size 22
-    color "#DDE5F8"
-    hover_color "#FFFFFF"
-    selected_color "#BEFAEC"
-    insensitive_color "#8898B8"
-    align (0.5, 0.5)
+style lr_nav_dot is default:
+    size 24
+    color "#c8d8ee88"
+    yalign 0.42

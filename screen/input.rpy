@@ -23,65 +23,130 @@ init python:
 screen registration_input(prompt):
     modal True
 
-    add "assets/ui/wota/registration-shade.png" xysize (1920, 1080)
-    add "assets/ui/wota/registration.png" pos (556, 300)
+    # 轻柔暖雾压暗，保留背后天空之境的光感
+    add "#0d1a2e66"
 
-    text "BEIHANG UNIVERSITY" style "registration_note" size 17 pos (676, 401) yanchor 0.5
-    text "新生报到卡" style "registration_heading" pos (674, 444) yanchor 0.5
-    text "报到" style "registration_stamp" pos (1215, 428) anchor (0.5, 0.5)
+    # 左上角柔和章节角标
+    hbox:
+        pos (56, 38)
+        spacing 14
+        text "光轨" style "reg_corner_cn"
+        text "//  DAHUO LIGHT" style "reg_corner_en"
 
-    text "姓名" style "registration_note" size 26 pos (674, 527) yanchor 0.5
-    input id "input":
-        alt prompt
-        style "registration_signature"
-        pos (674, 575)
-        yanchor 0.5
-        xmaximum 572
+    # 象牙纸纹北航新生报到卡（920x540）
+    fixed:
+        pos (500, 250)
+        xysize (920, 540)
 
-    text "请在横线上签名" style "registration_note" pos (674, 665) yanchor 0.5
-    textbutton "确认报到  →":
-        style_prefix "registration_confirm"
-        pos (1061, 637)
-        action Function(submit_registration)
+        add "assets/ui/lightrail/reg_card.png"
 
-    text "Enter 确认":
-        style "registration_note"
-        pos (960, 758)
-        anchor (0.5, 0.5)
-        color "#ffffff"
-        outlines [(1, "#183550", 0, 1)]
+        text "FRESHMAN REGISTRATION":
+            style "registration_en"
+            pos (84, 96)
+
+        text "新生报到卡":
+            style "registration_heading"
+            pos (82, 126)
+
+        text "报到":
+            style "registration_stamp"
+            pos (686, 140)
+            anchor (0.5, 0.5)
+
+        vbox:
+            pos (84, 272)
+            spacing 0
+            text "姓名" style "registration_label"
+            text "NAME" style "registration_label_en"
+
+        input id "input":
+            alt prompt
+            style "registration_signature"
+            pos (176, 296)
+            yanchor 0.5
+            xmaximum 520
+
+        text "请在横线上签名":
+            style "registration_note"
+            pos (84, 412)
+
+        textbutton "确认报到  →":
+            style_prefix "registration_confirm"
+            pos (524, 396)
+            action Function(submit_registration)
+
+    text "ENTER  确认签名":
+        style "registration_enter_hint"
+        xalign 0.5
+        ypos 834
 
 
 ## --------- Style ---------
 
-style registration_note is default:
-    size 22
-    color "#47647b"
+style reg_corner_cn is default:
+    size 38
+    color "#fcfdff"
+    outlines [(1, "#0a1628aa", 0, 1)]
+
+style reg_corner_en is default:
+    font en_font
+    size 18
+    kerning 3
+    color "#d8e8f8cc"
+    yalign 0.65
+
+style registration_en is default:
+    font en_font
+    size 16
+    kerning 2
+    color "#54728e"
 
 style registration_heading is default:
     font say_text_font
-    size 47
-    color "#233c55"
+    size 38
+    color "#203852"
 
 style registration_stamp is default:
     font say_text_font
+    size 30
+    color "#b03444"
+
+style registration_label is default:
     size 24
-    color "#983c5b"
+    color "#3e5872"
+
+style registration_label_en is default:
+    font en_font
+    size 13
+    kerning 2
+    color "#6c86a0"
+
+style registration_note is default:
+    size 20
+    color "#5c7690"
 
 style registration_signature is input:
     font say_text_font
     size 48
-    color "#244963"
+    color "#1c3f5c"
 
 style registration_confirm_button is button:
-    background "assets/ui/wota/registration-button.png"
-    hover_background Transform("assets/ui/wota/registration-button.png", matrixcolor=BrightnessMatrix(0.10))
-    xysize (185, 55)
+    background "assets/ui/lightrail/reg_btn_idle.png"
+    hover_background "assets/ui/lightrail/reg_btn_hover.png"
+    xysize (206, 58)
     padding (0, 0)
     activate_sound btn_sound
 
 style registration_confirm_button_text is button_text:
     font say_text_font
-    size 28
-    color "#fcfff9"
-    align (0.5, 0.5)
+    size 26
+    color "#fcf9f0"
+    hover_color "#fff2d0"
+    align (0.5, 0.48)
+
+style registration_enter_hint is default:
+    font en_font
+    size 20
+    kerning 2
+    color "#f2f8ffdd"
+    outlines [(1, "#0a182ccc", 0, 1)]
