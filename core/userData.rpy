@@ -16,6 +16,7 @@ default skill = 18
 #地图锁
 default shahe_unlocked =True
 default yongman_unlocked = False
+default echo_unlocked = False
 
 #团体线
 default member_count = 2
@@ -24,6 +25,7 @@ default member_count = 2
 #个人线
 default has_recruited = False
 default has_first_stage =False
+default selected_route = None
 
 
 #技能池

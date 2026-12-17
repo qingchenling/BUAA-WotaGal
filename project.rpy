@@ -8,6 +8,8 @@ define config.default_language = "schinese"
 
 init 10 python:
     config.start_interact_callbacks.append(remember_say_portrait)
+    if "mousedown_5" not in config.keymap["dismiss"]:
+        config.keymap["dismiss"].append("mousedown_5")
 
 ## 存档缩略图
 define config.thumbnail_height = 540

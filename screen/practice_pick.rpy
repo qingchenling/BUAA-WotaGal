@@ -62,6 +62,7 @@ style practice_pick_hint is default:
     outlines [(1, "#081224cc", 0, 1)]
 
 style practice_pick_meta is button_text:
+    font say_text_font
     size 22
     color "#a8bfd6"
     hover_color "#ffd588"

@@ -1,17 +1,33 @@
 label W10:
 
-    scene BG study_room
+    $ week = 10
+    $ has_acted = False
+
+    $ save_name = "第 10 周"
+
+    scene BG dorm with dissolve
+
+# undo: 补齐亮屏手机 CG 与消息音效后取消注释。
+    # show phone
+    # play sound Message
 
     "手机在枕边震了一下。你翻了个身，眯着眼划开屏幕。"
 
-    show Lin normal at bust_right
+    show Lin normal at bust_right with bust_dissolve
+
     C_lin "下学期训练强度会加大。高校联合演出已经敲定了。做好准备。"
-    show Ye normal at bust_left
+
+    show Ye normal at bust_left with bust_dissolve
+
     C_ye "我把这学期咱们每个人掌握的技数量大概整理了一下，下次再编排就好选团技了。"
     C_ye "下学期的舞蹈室预约申请我也跑完了，周五周日晚八到十，咏曼不用再去挤了。"
+
     NPC_yonagi "我趣！"
+
     NPC_huibai "我趣！"
+
     P "我的天，这我刚学的技，你怎么知道我会的？"
+
     C_ye "之前练习的时候你打过呀，搜一下就知道了"
     C_ye "你们会什么技我也不全知道，共享文档格式已经调好了，自己往里填就行。"
 
@@ -20,20 +36,62 @@ label W10:
 
     C_lin "帮大忙了"
 
-    "又一条消息弹了进来。"
+    if echo_unlocked:
 
-    C_song "老板想搞个年度企划，我打算让焲痕社上个节目。你有兴趣的话可以把你们社都叫上来一起筹备。你们可以自己选歌，报上来编排好就行了。来的话提前两周说一声。"
+# undo: 补齐手机消息音效后取消注释。
+        # play sound Message
 
-    "你盯着那条消息看了几秒，然后顺手往群里一转。"
+        "又一条消息弹了进来。"
+
+        C_song "老板想搞个年度企划，我打算让焲痕社上个节目。你有兴趣的话可以把你们社都叫上来一起筹备。你们可以自己选歌，报上来编排好就行了。来的话提前两周说一声。"
+
+        "你盯着那条消息看了几秒，然后顺手往群里一转。"
 
     P "（下学期……要忙起来喽。）"
+
+    hide Lin
+    hide Ye
+    with bust_dissolve
+
+# undo: 启用亮屏手机 CG 时，在此隐藏。
+    # hide phone
 
     "你放下手机。窗外的夜空泛着北京冬天那种浑浊的暗红色。"
     "你心里忽然很清楚地意识到一件事。这个社团，已经不仅仅是「你在的地方」了。"
     "它正在变成某种比你想像中更结实的东西。"
 
-    hide Lin
-    hide Ye
-    $ open(r"C:\Users\admin\Documents\deepseek-harness\default-workspace\run_done.txt", "w", encoding="utf-8").write("done")
-    $ open(r"C:\Users\admin\Documents\deepseek-harness\default-workspace\run_done.txt", "w", encoding="utf-8").write("done")
+    scene black with fade
+
+    "不知不觉一学期已经结束了。好像有些事情一直想问，但不知道该怎么说。"
+
+    $ renpy.config.skipping = None
+
+    menu:
+        "林若为什么总是一个人在练？":
+            $ selected_route = "lin"
+
+# undo: 补齐林若线 W10 后改为 jump 林若线入口。
+            "（已选择：林若线。后续个人线剧情待补。）"
+
+        "叶子为什么要帮社团做这些呢？":
+            $ selected_route = "ye"
+
+# undo: 补齐叶子线 W10 后改为 jump 叶子线入口。
+            "（已选择：叶子线。后续个人线剧情待补。）"
+
+        "艺欲症犯了想这么多干嘛，打就完事了":
+            if echo_unlocked:
+                $ selected_route = "song"
+
+# undo: 补齐宋柯线后改为 jump 宋柯线入口。
+                "（已选择：宋柯线。后续剧情待补。）"
+
+            else:
+                $ selected_route = "club"
+
+# undo: 补齐社团主线后改为 jump 社团主线入口。
+                "（已选择：社团主线。后续剧情待补。）"
+
+    scene black with mg_dissolve
+
     return

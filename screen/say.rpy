@@ -97,6 +97,7 @@ screen say(who, what, portrait=None):
                 style "say_what"
                 font say_text_font
                 size 33
+                color ("#ffa94d" if (renpy.in_rollback() or renpy.is_seen()) else "#f2f7fb")
                 xpos 434
                 ypos 138
                 xsize 1230

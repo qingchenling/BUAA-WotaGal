@@ -100,6 +100,7 @@ style lr_brand_en is default:
     color "#c8daeecc"
 
 style lr_brand_star is default:
+    font say_text_font
     size 20
     color "#ffe8b8e0"
     yalign 0.55

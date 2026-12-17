@@ -64,7 +64,10 @@ screen map():
                 hbox:
                     spacing 12
                     text "已学" style "map_stat_key" color "#f6a4cc"
-                    text "[learned_count] 技" style "map_stat_val"
+                    hbox:
+                        spacing 6
+                        text "[learned_count]" style "map_stat_val"
+                        text "技" style "map_stat_key" color "#f4f8ff"
 
     # ---------------- 右上角：悬停地点实景预览卡 ----------------
     if hovered_loc is not None:

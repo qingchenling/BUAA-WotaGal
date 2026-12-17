@@ -7,6 +7,27 @@
 
 define config.speaking_attribute = "focus"
 define bust_dissolve = Dissolve(0.28)
+define mg_dissolve = Dissolve(0.6)
+define flash_white = Fade(0.15, 0.1, 0.35, color="#ffffff")
+define flashback_in = Fade(0.4, 0.2, 0.4, color="#1a1a2e")
+define flashback_out = Fade(0.4, 0.2, 0.4, color="#000000")
+
+## 角色微动作动画
+
+transform bust_bounce:
+    linear 0.08 yoffset -18
+    linear 0.10 yoffset 0
+
+transform bust_shake:
+    linear 0.05 xoffset -14
+    linear 0.05 xoffset 14
+    linear 0.05 xoffset -10
+    linear 0.05 xoffset 10
+    linear 0.05 xoffset 0
+
+transform bust_nod:
+    linear 0.12 yoffset 12
+    linear 0.14 yoffset 0
 
 ## 半身像位置
 ## 将立绘原图约 46% 高度处固定在屏幕下沿，缩放时保持同一裁切位置。

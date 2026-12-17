@@ -94,6 +94,7 @@ screen lr_config_slider(label, setting, tint):
 ## --------- Style ---------
 
 style lr_cfg_sec_star is default:
+    font say_text_font
     size 24
     yalign 0.5
 
