@@ -23,8 +23,7 @@ label W5:
 
     scene BG yongman with flashback_in
 
-# undo: 补齐日常配乐后取消注释。
-    # play music BGM1
+    play music BGM1 fadeout 1.5 fadein 1.2
 
     show Lin normal at bust_right with bust_dissolve
 
@@ -93,6 +92,7 @@ label W5:
     hide Ye
     with bust_dissolve
 
+    stop music fadeout 1.5
     scene BG stage with flashback_out
 
     "经过两三天死亡突击式的练习，我的动作已经形成了肌肉记忆。但……站在这里仍然控制不住地紧张。"
@@ -120,8 +120,7 @@ label W5:
 
     scene BG backstage with dissolve
 
-# undo: 补齐活跃日常配乐后取消注释。
-    # play music BGM2
+    play music BGM2 fadeout 1.0 fadein 1.0
 
     P "啊！！！第一次爬台，拿下！没出大错！"
 

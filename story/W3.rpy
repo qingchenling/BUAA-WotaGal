@@ -7,9 +7,9 @@ label W3:
 
     scene BG BJOne with dissolve
 
-# undo: 补齐环境嘈杂声与温暖日常配乐后取消注释。
+# undo: 补齐环境嘈杂声后取消注释。
     # play sound Crowd
-    # play music BGM3
+    play music BGM3 fadeout 1.5 fadein 1.5
 
     "看这情况，马上就要百团了诶"
 
@@ -57,8 +57,7 @@ label W3:
 
     scene BG yongman with dissolve
 
-# undo: 补齐日常配乐后取消注释。
-    # play music BGM1
+    play music BGM1 fadeout 1.5 fadein 1.2
 
     "几天后，一个瘦高的男生出现在咏曼剧场。"
 

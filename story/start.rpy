@@ -87,11 +87,11 @@ define NPC_senior = Character("学长")
 
 ## BGM
 
-define BGM1 = None # 日常
-define BGM2 = None # 活跃日常
-define BGM3 = None # 温暖日常
-define BGM4 = None # 战斗燃
-define BGM5 = None # 煽情
+define BGM1 = "audio/bgm/bgm1.mp3" # 日常
+define BGM2 = "audio/bgm/bgm2.mp3" # 活跃日常
+define BGM3 = "audio/bgm/bgm3.mp3" # 温暖日常
+define BGM4 = "audio/bgm/bgm4.mp3" # 战斗燃
+define BGM5 = "audio/bgm/bgm5.mp3" # 煽情
 define BGM6 = "audio/bgm/bgm6.mp3" # 肖邦《雨滴前奏曲》降 D 大调 No.15
 
 

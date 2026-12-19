@@ -7,8 +7,7 @@ label W7:
 
     scene BG practice_room with dissolve
 
-# undo: 补齐日常配乐后取消注释。
-    # play music BGM1
+    play music BGM1 fadeout 1.5 fadein 1.2
 
     show Huibai shy at bust_left with bust_dissolve
 

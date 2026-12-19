@@ -13,8 +13,8 @@ label W9:
 
     scene BG restaurant with dissolve
 
-# undo: 补齐温暖日常配乐与碰杯音效后取消注释。
-    # play music BGM3
+# undo: 补齐碰杯音效后取消注释。
+    play music BGM3 fadeout 1.5 fadein 1.5
     # play sound GlassClink
 
     "桌面上摆满了肉盘、蔬菜、饮料瓶，烟从烤盘上升起"
@@ -127,8 +127,7 @@ label W9:
 
     "众宾欢也。"
 
-# undo: 补齐活跃日常配乐后取消注释。
-    # play music BGM2
+    play music BGM2 fadeout 1.5 fadein 1.0
 
     "烤盘上的烟雾升腾，混着炭火和蘸料的香气。杯底碰出清脆的响。"
 
@@ -209,8 +208,7 @@ label W9:
 
     "她看着叶子，目光里有一点复杂，但很快被压下去了"
 
-# undo: 补齐温暖日常配乐后取消注释。
-    # play music BGM3
+    play music BGM3 fadeout 2.0 fadein 1.5
 
     P "（下学期……感觉会变得很不一样啊。）"
 

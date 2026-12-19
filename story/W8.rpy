@@ -13,8 +13,7 @@ label W8:
 
     scene BG backstage with dissolve
 
-# undo: 补齐日常配乐后取消注释。
-    # play music BGM1
+    play music BGM1 fadeout 1.5 fadein 1.2
 
     "后场，几人挤在一张长桌前。桌上摊开了两箱化棒，按颜色排好。"
 
@@ -109,12 +108,13 @@ label W8:
     hide Yonagi
     with bust_dissolve
 
+    stop music fadeout 1.0
     scene black with fade
 
     scene BG stage with flash_white
 
-# undo: 补齐演出原曲节选与观众欢呼音效后取消注释。
-    # play music BGM4
+# undo: 补齐观众欢呼音效后取消注释。
+    play music BGM4 fadein 0.3
     # play sound Applause
 
     "第二次爬台比第一次爬台熟练了很多。这次场地较小，是二三站位，按前后排打。"
@@ -123,8 +123,7 @@ label W8:
 
     scene BG backstage with dissolve
 
-# undo: 补齐活跃日常配乐后取消注释。
-    # play music BGM2
+    play music BGM2 fadeout 1.5 fadein 1.0
 
     P "我去，这歌打的也太累了吧，后面我打的浑身发软，蹲下去再起来差点没直接躺喽"
 

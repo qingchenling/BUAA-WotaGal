@@ -15,8 +15,7 @@ label W6:
 
     scene BG beitou with dissolve
 
-# undo: 补齐日常配乐后取消注释。
-    # play music BGM1
+    play music BGM1 fadeout 1.5 fadein 1.2
 
     "吃完饭出来天已经黑了。商店街将下沉广场四周用玻璃门围住，中间空出一大块。"
     "我和叶子、灰白都是第一次来，站在栏杆边环顾了一圈，看着如此多的光弧瞪大了眼睛。"
@@ -188,8 +187,7 @@ label W6:
 
     scene BG school_gate with dissolve
 
-# undo: 补齐温暖日常配乐后取消注释。
-    # play music BGM3
+    play music BGM3 fadeout 1.5 fadein 1.5
 
     "回程。夜凪自己坐地铁回去。沙河四人打车。灰白靠窗睡觉，叶子翻着今晚录的视频，林若抱着她出勤用的帆布袋，里面装着那对红蓝电棒和灰原留下的橙色棒。"
 

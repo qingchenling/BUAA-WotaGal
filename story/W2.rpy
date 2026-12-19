@@ -7,8 +7,7 @@ label W2:
 
     scene BG practice_room with dissolve
 
-# undo: 补齐日常配乐后，启用本章的 BGM1。
-    # play music BGM1
+    play music BGM1 fadeout 1.5 fadein 1.2
 
     show Lin serious at bust_center with bust_dissolve
 
@@ -59,8 +58,7 @@ label W2:
 
     scene BG BJOne with dissolve
 
-# undo: 补齐温暖日常配乐后取消注释。
-    # play music BGM3
+    play music BGM3 fadeout 1.5 fadein 1.5
 
     show Lin normal at bust_center with bust_dissolve
 

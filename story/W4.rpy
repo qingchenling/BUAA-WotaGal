@@ -7,8 +7,7 @@ label W4:
 
     scene BG sports_field with dissolve
 
-# undo: 补齐活跃日常配乐后取消注释。
-    # play music BGM2
+    play music BGM2 fadeout 1.5 fadein 1.0
 
     "百团大战开始了。"
     "由于禁漫政策的影响，除了一些与飞梦联系密切的友舍，所有飞梦旗下的社团惨遭迫害。"

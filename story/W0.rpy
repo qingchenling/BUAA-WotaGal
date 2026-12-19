@@ -34,7 +34,7 @@ label W0:
 
     scene BG yongman with dissolve
 
-    play music BGM6
+    play music BGM6 fadein 1.5
     show Song normal at bust_left
     show Lin normal at bust_right
     with bust_dissolve
@@ -77,6 +77,7 @@ label W0:
 
     C_lin "…………………"
 
+    stop music fadeout 2.0
     scene black with fade
 
     scene BG sky with fade
@@ -107,7 +108,7 @@ label W0:
 
     "在下车时候听到了司机的嘟囔。"
 
-    play music BGM2
+    play music BGM2 fadeout 1.5 fadein 1.0
     scene BG school_gate with dissolve
 
     P "好多行李……嘛，算了，假期瘫好久了"
@@ -136,7 +137,7 @@ label W0:
     "凭借我高中三年来的不懈努力与高考时的超常发挥，最终我与叶子一同踏入了这所高等学府的大门。我相信这将是崭新生活的开始。"
 
     scene BG BJOne
-    play music BGM1
+    play music BGM1 fadeout 1.5 fadein 1.2
 
     "路上有背着电脑的成熟老登，停满飞机的小公园……我对大学的新生活充满期待。"
     "更重要的是…"
@@ -167,7 +168,7 @@ label W0:
 
     P "嗯？"
 
-    stop music
+    stop music fadeout 0.3
 
     NPC_senior "就这个啊，学校禁止一切动漫相关，据说什么活动都不给批，现在飞梦快停摆了"
 

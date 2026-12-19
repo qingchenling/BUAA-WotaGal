@@ -18,8 +18,7 @@ label W1:
 
     scene BG yongman
 
-# undo: 补齐日常配乐后，启用本章的 BGM1。
-    # play music BGM1
+    play music BGM1 fadeout 1.5 fadein 1.2
 
     P "啊啊啊~今天的军训终于结束了，脚都要废了"
 
@@ -107,13 +106,13 @@ label W1:
 # undo: 补齐动作声后，启用本章的 ActionSound。
     # play sound ActionSound
 
-    stop music
+    stop music fadeout 1.5
 
     C_lin "用这个吧"
 
-# undo: 补齐橙色电棒 CG 和煽情配乐后取消注释。
+# undo: 补齐橙色电棒 CG 后取消注释。
     # show lightstick
-    # play music BGM5
+    play music BGM5 fadein 1.5
 
     "她递过来一对棒子，底端有充电口，看起来可以反复使用。"
     "整个棒子显得很老旧，棒体乳白，底端裹着胶布。棒上有各种磨损的痕迹，还挂着一对已经变暗的手绳。"
@@ -129,7 +128,7 @@ label W1:
     # hide lightstick_lit
     # hide lightstick
 
-    # play music BGM1
+    play music BGM1 fadeout 2.0 fadein 1.2
 
     "她已经再次开始了练习，再次看到她的动作与光弧，我仍感到十分震撼。"
     "不过……"
@@ -147,9 +146,9 @@ label W1:
 
     scene BG yongman with fade
 
-# undo: 补齐动作声和活跃日常配乐后取消注释。
+# undo: 补齐动作声后取消注释。
     # play sound ActionSound
-    # play music BGM2
+    play music BGM2 fadeout 1.5 fadein 1.0
 
     show Lin serious at bust_center with bust_dissolve
 
@@ -230,7 +229,7 @@ label W1:
     "……"
 
     scene BG yongman with fade
-    # play music BGM1
+    play music BGM1 fadeout 1.5 fadein 1.2
     show Lin normal at bust_center with bust_dissolve
 
     C_lin "时间不早了，来录歌吧"
@@ -265,8 +264,7 @@ label W1:
 
     scene BG BJOne with dissolve
 
-# undo: 补齐温暖日常配乐后取消注释。
-    # play music BGM3
+    play music BGM3 fadeout 1.5 fadein 1.5
 
     "结果到了周常活动结束，舞蹈房还是只有我们两个人。"
 
