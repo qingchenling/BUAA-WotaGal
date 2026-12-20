@@ -39,14 +39,40 @@ init python:
     def learned_skills():
         return [s for s in skill_pool if s["hidden_mastery"] > 0]
 
-    def apply_practice(skill, ps=None):
+    def apply_practice(skill, ps=None, mult=1.0):
         """练习一个技，返回 (涨了多少, 新的隐藏熟练度)。"""
         if ps is None:
             ps = renpy.store.skill
-        gain = calc_mastery_gain(ps, skill["difficulty"], skill["hidden_mastery"])
+        base = calc_mastery_gain(ps, skill["difficulty"], skill["hidden_mastery"])
+        gain = max(1, int(round(base * mult)))
         skill["hidden_mastery"] = min(500, skill["hidden_mastery"] + gain)
         skill["mastery"] = min(100, skill["hidden_mastery"])
         return gain, skill["hidden_mastery"]
+
+    def calc_mg_bonus(total):
+        """根据节奏跟拍小游戏成绩计算评级、熟练度倍率与技艺加成。"""
+        p = total.get("perfect", 0)
+        gr = total.get("great", 0)
+        gd = total.get("good", 0)
+        ms = total.get("miss", 0)
+        n = p + gr + gd + ms
+        if n <= 0:
+            return "SKIP", 1.0, 0
+        score = (p * 1.0 + gr * 0.75 + gd * 0.4) / float(n)
+        if score >= 0.90:
+            return "S", 1.5, 3
+        elif score >= 0.75:
+            return "A", 1.3, 2
+        elif score >= 0.55:
+            return "B", 1.15, 1
+        return "C", 1.0, 0
+
+    def get_top_learned_skill():
+        """返回隐藏熟练度最高的已学招式，若未学任何技则返回 None。"""
+        learned = learned_skills()
+        if not learned:
+            return None
+        return max(learned, key=lambda s: s["hidden_mastery"])
 
     def boost_all_mastery(amount):
         """所有已学的技一起涨（天空之境用）。"""

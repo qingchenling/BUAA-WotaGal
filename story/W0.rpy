@@ -9,6 +9,7 @@ image flash_departure = Placeholder("bg")
 
 label W0:
 
+    $ week = 0
     $ has_acted = False
 
     $ save_name = "序章：第 0 周"
@@ -199,6 +200,4 @@ label W0:
     P "（那就让我，来成为学园偶像，拯救社团吧！（bushi））"
 
     # 主线任务：复兴飞梦。
-    call week_action
-
     jump W1

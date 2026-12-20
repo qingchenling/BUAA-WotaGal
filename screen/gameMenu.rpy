@@ -49,6 +49,8 @@ screen game_menu(title, page, content_width=1500, subtitle="", watermark=""):
         spacing 14
 
         if not main_menu:
+            use lr_bottom_nav_button("招式", ShowMenu("skills"), page == "skills")
+            text "·" style "lr_nav_dot"
             use lr_bottom_nav_button("存档", ShowMenu("save"), page == "save")
             text "·" style "lr_nav_dot"
 

@@ -249,21 +249,34 @@ screen mg():
     if mg_phase == "input":
         timer 0.04 repeat True action Function(mg_update)
 
+    textbutton "跳过本次跟拍":
+        xpos 1840
+        xanchor 1.0
+        ypos 64
+        action Return("skip")
+        text_size 24
+        text_color "#9ab4c4"
+        text_hover_color "#ffffff"
+
     if mg_phase == "barend":
+        key "K_RETURN" action Function(mg_next_bar)
+        key "K_SPACE" action Function(mg_next_bar)
         vbox:
             xpos 90
             ypos 540
             spacing 10
             text stats_line size 26 color "#DCE6E8"
-            textbutton "下一个八拍" action Function(mg_next_bar) text_size 30
+            textbutton "下一个八拍 (Enter)" action Function(mg_next_bar) text_size 30
 
     if mg_phase == "win":
+        key "K_RETURN" action Return("done")
+        key "K_SPACE" action Return("done")
         vbox:
             xpos 90
             ypos 540
             spacing 10
             text stats_line size 26 color "#DCE6E8"
-            textbutton "结束" action Return() text_size 30
+            textbutton "完成结算 (Enter)" action Return("done") text_size 30
 
 
 init python:

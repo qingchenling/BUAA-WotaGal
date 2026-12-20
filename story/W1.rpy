@@ -10,11 +10,10 @@ image Lin meeting = Placeholder("bg")
 
 label W1:
 
+    $ week = 1
     $ has_acted = False
 
     $ save_name = "第 1 周"
-
-    "林若带你过了一遍完整的动作。你终于学会了。"
 
     scene BG yongman
 

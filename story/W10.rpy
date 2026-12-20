@@ -94,4 +94,22 @@ label W10:
 
     scene black with mg_dissolve
 
+    python:
+        persistent.secondPlay = True
+        _learned_n = len(learned_skills())
+        _top_s = get_top_learned_skill()
+        _top_text = "「%s」（熟练度 %d）" % (_top_s["name"], _top_s["hidden_mastery"]) if _top_s else "暂无"
+        _route_names = {
+            "lin": "林若个人线",
+            "ye": "叶子个人线",
+            "song": "宋柯线",
+            "club": "社团主线",
+        }
+        _route_label = _route_names.get(selected_route, "未定")
+
+    "—— 第一学期（前 10 周试玩版）完 ——"
+    "玩家：[player_name]　|　社团名气：[fame]　|　个人技艺：[skill]"
+    "已掌握招式：[_learned_n] 技　|　最熟练招式：[_top_text]"
+    "已锁定下学期分支：[_route_label]。二周目开场白已解锁，感谢试玩《光轨》！"
+
     return

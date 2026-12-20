@@ -69,6 +69,15 @@ screen map():
                         text "[learned_count]" style "map_stat_val"
                         text "技" style "map_stat_key" color "#f4f8ff"
 
+            button:
+                style "map_stat_pill"
+                activate_sound btn_sound
+                action ShowMenu("skills")
+                hbox:
+                    spacing 10
+                    text "✦" style "map_stat_key" color "#7ff0e6"
+                    text "招式一览" style "map_stat_key" color "#f4f8ff"
+
     # ---------------- 右上角：悬停地点实景预览卡 ----------------
     if hovered_loc is not None:
         frame:

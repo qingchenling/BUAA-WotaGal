@@ -16,6 +16,7 @@ define config.thumbnail_height = 540
 define config.thumbnail_width = 860
 
 ## Config 默认值
+define config.main_menu_music = "audio/bgm/bgm5.mp3"
 define config.fadeout_audio = 1.0
 default preferences.text_cps = 20
 default preferences.afm_time = 5
