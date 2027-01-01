@@ -1,0 +1,58 @@
+{
+  "name": "01-青嵐",
+  "title": "青嵐",
+  "artist": "Towa",
+  "track": "05",
+  "bpm": 135,
+  "first": 54222,
+  "preview": 32,
+  "levels": [
+    3,
+    5,
+    7
+  ],
+  "patterns": [
+    [
+      "F . M F . M ↑ .",
+      "M . F M . F ↓ .",
+      "F2 . M . ← . . →",
+      "M2 . F . . M B .",
+      "F . M . F M ↑ .",
+      "F . M . F M ↓ .",
+      "F3 M . M → . ← .",
+      "F . M . B . ↑ .",
+      "M . F . M F → .",
+      "F . M . F M ← .",
+      "M2 . F . ↑ . ↓ .",
+      "F . M F3.5 M M M ."
+    ],
+    [
+      "F . M ./F . M ↑ .",
+      "M . F ./M . F ↓ .",
+      "F3 . M . ← ./F . →",
+      "M2 . F ./M . F B .",
+      "F ./M F . → ./F M .",
+      "M ./F M . ← ./M F ↑",
+      "F3 M . M → F ↓ .",
+      "F . M F3 M M M B",
+      "M ./F M ./F ↑ . M F",
+      "F ./M F ./M . ↓ F M",
+      "M3 F . F ← F → .",
+      "F M B F3.5 M M M ."
+    ],
+    [
+      "F ./M F ./M ./F M ↑ F",
+      "M ./F M ./F ./M ./F ↓ M",
+      "F2.5 ./M M . ← ./F ./F →",
+      "M ./F M ./F ./M F/M B .",
+      "F ./M F/M ./F → ./F M/F ↑",
+      "M ./F M/F ./F ← M F ↑",
+      "F3 M M M → F/M F ↑",
+      "M/F M B F3.5 M M M B",
+      "M ./F M/F F ↑ ./F M/F →",
+      "F ./M F/M ./F ↓ ./M F ←",
+      "M2.5 F F F ↑ F/M F ↓",
+      "F/M F B F3.5 M M M ↑"
+    ]
+  ]
+}

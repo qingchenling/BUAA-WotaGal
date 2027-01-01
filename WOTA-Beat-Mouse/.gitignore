@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+profile.json
+.venv/
+logs/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+build/
+preview/
+local_audio/
