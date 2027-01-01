@@ -31,8 +31,8 @@ screen main_menu():
 
     add "assets/ui/lightrail/main_bg.jpg"
 
-    add "assets/characters/ye_normal.png" at main_char_ye
-    add "assets/characters/lin_normal.png" at main_char_lin
+    add "assets/characters/ye/normal.png" at main_char_ye
+    add "assets/characters/lin/normal.png" at main_char_lin
 
     add "assets/ui/lightrail/main_logo.png" pos (118, 138) at main_logo_in
 

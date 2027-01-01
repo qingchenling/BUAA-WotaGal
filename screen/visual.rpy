@@ -55,13 +55,29 @@ transform bust_right:
 ## 说话时的提亮版本
 ## 命名规则：原图名 + focus。Ren'Py 在角色说话时会自动找这个变体。
 
-image Lin normal focus = Transform("assets/characters/lin_normal.png", matrixcolor=BrightnessMatrix(0.10))
-image Lin surprise focus = Transform("assets/characters/lin_normal.png", matrixcolor=BrightnessMatrix(0.10))
-image Lin serious focus = Transform("assets/characters/lin_normal.png", matrixcolor=BrightnessMatrix(0.10))
-image Lin relax focus = Transform("assets/characters/lin_normal.png", matrixcolor=BrightnessMatrix(0.10))
-image Lin happy focus = Transform("assets/characters/lin_normal.png", matrixcolor=BrightnessMatrix(0.10))
-image Lin eye_roll focus = Transform("assets/characters/lin_normal.png", matrixcolor=BrightnessMatrix(0.10))
+image Lin normal focus = Transform("assets/characters/lin/normal.png", matrixcolor=BrightnessMatrix(0.10))
+image Lin surprise focus = Transform("assets/characters/lin/normal.png", matrixcolor=BrightnessMatrix(0.10))
+image Lin serious focus = Transform("assets/characters/lin/normal.png", matrixcolor=BrightnessMatrix(0.10))
+image Lin relax focus = Transform("assets/characters/lin/normal.png", matrixcolor=BrightnessMatrix(0.10))
+image Lin happy focus = Transform("assets/characters/lin/normal.png", matrixcolor=BrightnessMatrix(0.10))
+image Lin eye_roll focus = Transform("assets/characters/lin/normal.png", matrixcolor=BrightnessMatrix(0.10))
 
-image Ye normal focus = Transform("assets/characters/ye_normal.png", matrixcolor=BrightnessMatrix(0.10))
-image Ye shy focus = Transform("assets/characters/ye_normal.png", matrixcolor=BrightnessMatrix(0.10))
-image Ye happy focus = Transform("assets/characters/ye_normal.png", matrixcolor=BrightnessMatrix(0.10))
+image Song normal focus = Transform("assets/characters/song/normal.png", matrixcolor=BrightnessMatrix(0.10))
+image Song angry focus = Transform("assets/characters/song/normal.png", matrixcolor=BrightnessMatrix(0.10))
+
+image Ye normal focus = Transform("assets/characters/ye/normal.png", matrixcolor=BrightnessMatrix(0.10))
+image Ye shy focus = Transform("assets/characters/ye/normal.png", matrixcolor=BrightnessMatrix(0.10))
+image Ye happy focus = Transform("assets/characters/ye/normal.png", matrixcolor=BrightnessMatrix(0.10))
+
+image Yonagi normal focus = Transform("assets/characters/yonagi/normal.png", matrixcolor=BrightnessMatrix(0.10))
+image Yonagi happy focus = Transform("assets/characters/yonagi/normal.png", matrixcolor=BrightnessMatrix(0.10))
+image Yonagi aggrieved focus = Transform("assets/characters/yonagi/normal.png", matrixcolor=BrightnessMatrix(0.10))
+
+image Huibai normal focus = Transform("assets/characters/huibai/normal.png", matrixcolor=BrightnessMatrix(0.10))
+image Huibai shy focus = Transform("assets/characters/huibai/normal.png", matrixcolor=BrightnessMatrix(0.10))
+image Huibai surprise focus = Transform("assets/characters/huibai/normal.png", matrixcolor=BrightnessMatrix(0.10))
+image Huibai happy focus = Transform("assets/characters/huibai/normal.png", matrixcolor=BrightnessMatrix(0.10))
+
+image Rover normal focus = Transform("assets/characters/rover/normal.png", matrixcolor=BrightnessMatrix(0.10))
+
+image Feng normal focus = Transform("assets/characters/feng/normal.png", matrixcolor=BrightnessMatrix(0.10))

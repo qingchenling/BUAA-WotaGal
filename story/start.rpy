@@ -48,36 +48,41 @@ define -999 adv = Character(kind=adv, ctc="dialogue_ctc", ctc_pause="dialogue_ct
 define narrator = Character(kind=adv_narrator, ctc="dialogue_ctc", ctc_pause="dialogue_ctc",
     ctc_timedpause=Null(), ctc_position="nestled-close")
 
-# 差分编号见 docs/start.md。以下按剧本已有的出场标记预留立绘。
-define C_lin = Character("林若", show_portrait=Transform("Lin normal", crop=(115, 0, 235, 256)))
-image Lin normal = "assets/characters/lin_normal.png"
-image Lin surprise = "assets/characters/lin_normal.png"
-image Lin serious = "assets/characters/lin_normal.png"
-image Lin relax = "assets/characters/lin_normal.png"
-image Lin happy = "assets/characters/lin_normal.png"
-image Lin eye_roll = "assets/characters/lin_normal.png"
+# 差分编号见 docs/start.md。以下按剧本已有的出场标记预留立绘，目前所有差分统一使用各角色的 normal 图。
+define C_lin = Character("林若", show_portrait=Transform("Lin normal", crop=(82, 0, 235, 256)))
+image Lin normal = "assets/characters/lin/normal.png"
+image Lin surprise = "assets/characters/lin/normal.png"
+image Lin serious = "assets/characters/lin/normal.png"
+image Lin relax = "assets/characters/lin/normal.png"
+image Lin happy = "assets/characters/lin/normal.png"
+image Lin eye_roll = "assets/characters/lin/normal.png"
 
 define C_song = Character("宋柯")
-image Song normal = Placeholder("boy")
-image Song angry = Placeholder("boy")
+image Song normal = "assets/characters/song/normal.png"
+image Song angry = "assets/characters/song/normal.png"
 
-define C_ye = Character("叶子", show_portrait=Transform("Ye normal", crop=(64, 0, 235, 256)))
-image Ye normal = "assets/characters/ye_normal.png"
-image Ye shy = "assets/characters/ye_normal.png"
-image Ye happy = "assets/characters/ye_normal.png"
+define C_ye = Character("叶子", show_portrait=Transform("Ye normal", crop=(82, 0, 235, 256)))
+image Ye normal = "assets/characters/ye/normal.png"
+image Ye shy = "assets/characters/ye/normal.png"
+image Ye happy = "assets/characters/ye/normal.png"
 
 define NPC_yonagi = Character("夜凪")
-image Yonagi normal = Placeholder("boy")
-image Yonagi happy = Placeholder("boy")
-image Yonagi aggrieved = Placeholder("boy")
+image Yonagi normal = "assets/characters/yonagi/normal.png"
+image Yonagi happy = "assets/characters/yonagi/normal.png"
+image Yonagi aggrieved = "assets/characters/yonagi/normal.png"
 
 define NPC_huibai = Character("灰白")
-image Huibai normal = Placeholder("boy")
-image Huibai shy = Placeholder("boy")
-image Huibai surprise = Placeholder("boy")
-image Huibai happy = Placeholder("boy")
+image Huibai normal = "assets/characters/huibai/normal.png"
+image Huibai shy = "assets/characters/huibai/normal.png"
+image Huibai surprise = "assets/characters/huibai/normal.png"
+image Huibai happy = "assets/characters/huibai/normal.png"
 
 define NPC_rover = Character("Rover")
+image Rover normal = "assets/characters/rover/normal.png"
+
+define NPC_feng = Character("枫")
+image Feng normal = "assets/characters/feng/normal.png"
+
 define NPC_huiyuan = Character("灰原")
 
 define NPC_driver = Character("司机")
