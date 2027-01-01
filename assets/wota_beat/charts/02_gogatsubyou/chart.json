@@ -1,0 +1,1086 @@
+{
+  "version": 1,
+  "title": "五月病気",
+  "artist": "花神春、NA_不適用",
+  "bpm": 140,
+  "audio": "music.flac",
+  "background": "stage.png",
+  "charts": [
+    {
+      "name": "EASY",
+      "level": 3,
+      "notes": [
+        {
+          "time": 1714,
+          "kind": "right"
+        },
+        {
+          "time": 2143,
+          "kind": "left"
+        },
+        {
+          "time": 3000,
+          "kind": "right"
+        },
+        {
+          "time": 3428,
+          "kind": "flick",
+          "direction": "up"
+        },
+        {
+          "time": 4285,
+          "kind": "left"
+        },
+        {
+          "time": 5143,
+          "kind": "right"
+        },
+        {
+          "time": 5571,
+          "kind": "left"
+        },
+        {
+          "time": 6428,
+          "kind": "right"
+        },
+        {
+          "time": 7285,
+          "kind": "left"
+        },
+        {
+          "time": 7714,
+          "kind": "flick",
+          "direction": "down"
+        },
+        {
+          "time": 9857,
+          "kind": "left",
+          "duration": 857
+        },
+        {
+          "time": 11571,
+          "kind": "right"
+        },
+        {
+          "time": 12000,
+          "kind": "left"
+        },
+        {
+          "time": 12857,
+          "kind": "right"
+        },
+        {
+          "time": 13714,
+          "kind": "flick",
+          "direction": "right"
+        },
+        {
+          "time": 14571,
+          "kind": "flick",
+          "direction": "left"
+        },
+        {
+          "time": 15428,
+          "kind": "right"
+        },
+        {
+          "time": 16285,
+          "kind": "left"
+        },
+        {
+          "time": 17143,
+          "kind": "right"
+        },
+        {
+          "time": 18000,
+          "kind": "left"
+        },
+        {
+          "time": 18428,
+          "kind": "flick",
+          "direction": "up"
+        },
+        {
+          "time": 18857,
+          "kind": "right"
+        },
+        {
+          "time": 19714,
+          "kind": "left"
+        },
+        {
+          "time": 20571,
+          "kind": "right"
+        },
+        {
+          "time": 21428,
+          "kind": "left"
+        },
+        {
+          "time": 21857,
+          "kind": "flick",
+          "direction": "down"
+        },
+        {
+          "time": 22285,
+          "kind": "right",
+          "duration": 858
+        },
+        {
+          "time": 23143,
+          "kind": "left"
+        },
+        {
+          "time": 23571,
+          "kind": "right"
+        },
+        {
+          "time": 24428,
+          "kind": "left"
+        },
+        {
+          "time": 24857,
+          "kind": "flick",
+          "direction": "right"
+        },
+        {
+          "time": 25714,
+          "kind": "left"
+        },
+        {
+          "time": 26143,
+          "kind": "right"
+        },
+        {
+          "time": 27000,
+          "kind": "left"
+        },
+        {
+          "time": 27428,
+          "kind": "both"
+        },
+        {
+          "time": 28285,
+          "kind": "flick",
+          "direction": "left"
+        },
+        {
+          "time": 29143,
+          "kind": "right"
+        },
+        {
+          "time": 29571,
+          "kind": "left"
+        },
+        {
+          "time": 30428,
+          "kind": "right"
+        },
+        {
+          "time": 30857,
+          "kind": "flick",
+          "direction": "up"
+        },
+        {
+          "time": 31714,
+          "kind": "left"
+        },
+        {
+          "time": 32571,
+          "kind": "left"
+        },
+        {
+          "time": 33000,
+          "kind": "right"
+        },
+        {
+          "time": 33857,
+          "kind": "left"
+        },
+        {
+          "time": 34285,
+          "kind": "flick",
+          "direction": "down"
+        },
+        {
+          "time": 35143,
+          "kind": "right"
+        },
+        {
+          "time": 36000,
+          "kind": "left",
+          "duration": 857
+        },
+        {
+          "time": 36428,
+          "kind": "right"
+        },
+        {
+          "time": 37285,
+          "kind": "right"
+        },
+        {
+          "time": 37714,
+          "kind": "flick",
+          "direction": "right"
+        },
+        {
+          "time": 38571,
+          "kind": "flick",
+          "direction": "left"
+        },
+        {
+          "time": 39428,
+          "kind": "right"
+        },
+        {
+          "time": 39857,
+          "kind": "left"
+        },
+        {
+          "time": 40714,
+          "kind": "left",
+          "duration": 1500
+        },
+        {
+          "time": 41143,
+          "kind": "right"
+        },
+        {
+          "time": 41571,
+          "kind": "right"
+        },
+        {
+          "time": 42000,
+          "kind": "right"
+        },
+        {
+          "time": 42857,
+          "kind": "both"
+        }
+      ]
+    },
+    {
+      "name": "NORMAL",
+      "level": 6,
+      "notes": [
+        {
+          "time": 1714,
+          "kind": "right"
+        },
+        {
+          "time": 2143,
+          "kind": "left"
+        },
+        {
+          "time": 2357,
+          "kind": "right"
+        },
+        {
+          "time": 3000,
+          "kind": "left"
+        },
+        {
+          "time": 3428,
+          "kind": "flick",
+          "direction": "up"
+        },
+        {
+          "time": 3857,
+          "kind": "left"
+        },
+        {
+          "time": 4714,
+          "kind": "right"
+        },
+        {
+          "time": 5143,
+          "kind": "right"
+        },
+        {
+          "time": 5571,
+          "kind": "left"
+        },
+        {
+          "time": 5785,
+          "kind": "right"
+        },
+        {
+          "time": 6428,
+          "kind": "left"
+        },
+        {
+          "time": 7071,
+          "kind": "right"
+        },
+        {
+          "time": 7500,
+          "kind": "left"
+        },
+        {
+          "time": 7714,
+          "kind": "flick",
+          "direction": "down"
+        },
+        {
+          "time": 9428,
+          "kind": "left",
+          "duration": 1286
+        },
+        {
+          "time": 9857,
+          "kind": "right"
+        },
+        {
+          "time": 11571,
+          "kind": "flick",
+          "direction": "up"
+        },
+        {
+          "time": 12000,
+          "kind": "right",
+          "duration": 857
+        },
+        {
+          "time": 12857,
+          "kind": "left"
+        },
+        {
+          "time": 13714,
+          "kind": "flick",
+          "direction": "right"
+        },
+        {
+          "time": 14143,
+          "kind": "left"
+        },
+        {
+          "time": 14571,
+          "kind": "flick",
+          "direction": "left"
+        },
+        {
+          "time": 15428,
+          "kind": "right"
+        },
+        {
+          "time": 15857,
+          "kind": "left"
+        },
+        {
+          "time": 16071,
+          "kind": "right"
+        },
+        {
+          "time": 16714,
+          "kind": "left"
+        },
+        {
+          "time": 17143,
+          "kind": "right"
+        },
+        {
+          "time": 17571,
+          "kind": "left"
+        },
+        {
+          "time": 17785,
+          "kind": "right"
+        },
+        {
+          "time": 18428,
+          "kind": "flick",
+          "direction": "up"
+        },
+        {
+          "time": 18857,
+          "kind": "right"
+        },
+        {
+          "time": 19285,
+          "kind": "left"
+        },
+        {
+          "time": 19500,
+          "kind": "right"
+        },
+        {
+          "time": 20143,
+          "kind": "left"
+        },
+        {
+          "time": 20571,
+          "kind": "right"
+        },
+        {
+          "time": 21000,
+          "kind": "left"
+        },
+        {
+          "time": 21428,
+          "kind": "flick",
+          "direction": "down"
+        },
+        {
+          "time": 22285,
+          "kind": "right",
+          "duration": 1286
+        },
+        {
+          "time": 22714,
+          "kind": "left"
+        },
+        {
+          "time": 23143,
+          "kind": "left"
+        },
+        {
+          "time": 23571,
+          "kind": "left"
+        },
+        {
+          "time": 24000,
+          "kind": "flick",
+          "direction": "up"
+        },
+        {
+          "time": 24643,
+          "kind": "left"
+        },
+        {
+          "time": 24857,
+          "kind": "right"
+        },
+        {
+          "time": 25285,
+          "kind": "flick",
+          "direction": "right"
+        },
+        {
+          "time": 25714,
+          "kind": "left"
+        },
+        {
+          "time": 26357,
+          "kind": "right"
+        },
+        {
+          "time": 26571,
+          "kind": "left"
+        },
+        {
+          "time": 27000,
+          "kind": "both"
+        },
+        {
+          "time": 27857,
+          "kind": "right"
+        },
+        {
+          "time": 28285,
+          "kind": "flick",
+          "direction": "left"
+        },
+        {
+          "time": 29143,
+          "kind": "both"
+        },
+        {
+          "time": 29571,
+          "kind": "left"
+        },
+        {
+          "time": 29785,
+          "kind": "right"
+        },
+        {
+          "time": 30428,
+          "kind": "left"
+        },
+        {
+          "time": 30857,
+          "kind": "right"
+        },
+        {
+          "time": 31285,
+          "kind": "left"
+        },
+        {
+          "time": 31500,
+          "kind": "right"
+        },
+        {
+          "time": 32143,
+          "kind": "flick",
+          "direction": "up"
+        },
+        {
+          "time": 32571,
+          "kind": "both"
+        },
+        {
+          "time": 33214,
+          "kind": "right"
+        },
+        {
+          "time": 33428,
+          "kind": "left"
+        },
+        {
+          "time": 33857,
+          "kind": "right"
+        },
+        {
+          "time": 34285,
+          "kind": "left"
+        },
+        {
+          "time": 34714,
+          "kind": "right"
+        },
+        {
+          "time": 35143,
+          "kind": "flick",
+          "direction": "down"
+        },
+        {
+          "time": 36000,
+          "kind": "left",
+          "duration": 857
+        },
+        {
+          "time": 36428,
+          "kind": "right"
+        },
+        {
+          "time": 37285,
+          "kind": "right"
+        },
+        {
+          "time": 37714,
+          "kind": "flick",
+          "direction": "right"
+        },
+        {
+          "time": 38357,
+          "kind": "left"
+        },
+        {
+          "time": 38571,
+          "kind": "right"
+        },
+        {
+          "time": 39000,
+          "kind": "flick",
+          "direction": "left"
+        },
+        {
+          "time": 39428,
+          "kind": "right"
+        },
+        {
+          "time": 39857,
+          "kind": "left"
+        },
+        {
+          "time": 40285,
+          "kind": "both"
+        },
+        {
+          "time": 40714,
+          "kind": "left",
+          "duration": 1500
+        },
+        {
+          "time": 41143,
+          "kind": "right"
+        },
+        {
+          "time": 41571,
+          "kind": "right"
+        },
+        {
+          "time": 42000,
+          "kind": "right"
+        },
+        {
+          "time": 42428,
+          "kind": "flick",
+          "direction": "up"
+        },
+        {
+          "time": 42857,
+          "kind": "both"
+        }
+      ]
+    },
+    {
+      "name": "HARD",
+      "level": 8,
+      "notes": [
+        {
+          "time": 1714,
+          "kind": "right"
+        },
+        {
+          "time": 2143,
+          "kind": "left"
+        },
+        {
+          "time": 2357,
+          "kind": "right"
+        },
+        {
+          "time": 2571,
+          "kind": "left"
+        },
+        {
+          "time": 3000,
+          "kind": "right"
+        },
+        {
+          "time": 3214,
+          "kind": "left"
+        },
+        {
+          "time": 3428,
+          "kind": "flick",
+          "direction": "up"
+        },
+        {
+          "time": 3857,
+          "kind": "left"
+        },
+        {
+          "time": 4071,
+          "kind": "right"
+        },
+        {
+          "time": 4285,
+          "kind": "left"
+        },
+        {
+          "time": 4714,
+          "kind": "right"
+        },
+        {
+          "time": 5143,
+          "kind": "both"
+        },
+        {
+          "time": 5571,
+          "kind": "left"
+        },
+        {
+          "time": 5785,
+          "kind": "right"
+        },
+        {
+          "time": 6428,
+          "kind": "left"
+        },
+        {
+          "time": 7071,
+          "kind": "right"
+        },
+        {
+          "time": 7500,
+          "kind": "left"
+        },
+        {
+          "time": 7714,
+          "kind": "flick",
+          "direction": "down"
+        },
+        {
+          "time": 8143,
+          "kind": "left"
+        },
+        {
+          "time": 9643,
+          "kind": "left",
+          "duration": 1285
+        },
+        {
+          "time": 9857,
+          "kind": "right"
+        },
+        {
+          "time": 11571,
+          "kind": "flick",
+          "direction": "up"
+        },
+        {
+          "time": 12000,
+          "kind": "right",
+          "duration": 857
+        },
+        {
+          "time": 12428,
+          "kind": "left"
+        },
+        {
+          "time": 12857,
+          "kind": "left"
+        },
+        {
+          "time": 13285,
+          "kind": "left"
+        },
+        {
+          "time": 13714,
+          "kind": "flick",
+          "direction": "right"
+        },
+        {
+          "time": 14143,
+          "kind": "left"
+        },
+        {
+          "time": 14571,
+          "kind": "flick",
+          "direction": "left"
+        },
+        {
+          "time": 15000,
+          "kind": "left"
+        },
+        {
+          "time": 15428,
+          "kind": "right"
+        },
+        {
+          "time": 15643,
+          "kind": "left"
+        },
+        {
+          "time": 15857,
+          "kind": "right"
+        },
+        {
+          "time": 16071,
+          "kind": "left"
+        },
+        {
+          "time": 16285,
+          "kind": "right"
+        },
+        {
+          "time": 16714,
+          "kind": "left"
+        },
+        {
+          "time": 16928,
+          "kind": "right"
+        },
+        {
+          "time": 17143,
+          "kind": "left"
+        },
+        {
+          "time": 17571,
+          "kind": "right"
+        },
+        {
+          "time": 17785,
+          "kind": "left"
+        },
+        {
+          "time": 18000,
+          "kind": "right"
+        },
+        {
+          "time": 18428,
+          "kind": "flick",
+          "direction": "up"
+        },
+        {
+          "time": 18857,
+          "kind": "right"
+        },
+        {
+          "time": 19285,
+          "kind": "left"
+        },
+        {
+          "time": 19500,
+          "kind": "right"
+        },
+        {
+          "time": 19714,
+          "kind": "both"
+        },
+        {
+          "time": 20143,
+          "kind": "left"
+        },
+        {
+          "time": 20571,
+          "kind": "right"
+        },
+        {
+          "time": 20785,
+          "kind": "left"
+        },
+        {
+          "time": 21000,
+          "kind": "right"
+        },
+        {
+          "time": 21428,
+          "kind": "flick",
+          "direction": "down"
+        },
+        {
+          "time": 21857,
+          "kind": "left"
+        },
+        {
+          "time": 22285,
+          "kind": "right",
+          "duration": 1286
+        },
+        {
+          "time": 22714,
+          "kind": "left"
+        },
+        {
+          "time": 23143,
+          "kind": "left"
+        },
+        {
+          "time": 23571,
+          "kind": "left"
+        },
+        {
+          "time": 24000,
+          "kind": "flick",
+          "direction": "up"
+        },
+        {
+          "time": 24643,
+          "kind": "left"
+        },
+        {
+          "time": 24857,
+          "kind": "right"
+        },
+        {
+          "time": 25071,
+          "kind": "left"
+        },
+        {
+          "time": 25285,
+          "kind": "flick",
+          "direction": "right"
+        },
+        {
+          "time": 25714,
+          "kind": "left"
+        },
+        {
+          "time": 26143,
+          "kind": "right"
+        },
+        {
+          "time": 26357,
+          "kind": "left"
+        },
+        {
+          "time": 26571,
+          "kind": "right"
+        },
+        {
+          "time": 27000,
+          "kind": "both"
+        },
+        {
+          "time": 27857,
+          "kind": "left"
+        },
+        {
+          "time": 28285,
+          "kind": "flick",
+          "direction": "left"
+        },
+        {
+          "time": 28714,
+          "kind": "left"
+        },
+        {
+          "time": 29143,
+          "kind": "both"
+        },
+        {
+          "time": 29571,
+          "kind": "left"
+        },
+        {
+          "time": 29785,
+          "kind": "right"
+        },
+        {
+          "time": 30000,
+          "kind": "left"
+        },
+        {
+          "time": 30428,
+          "kind": "right"
+        },
+        {
+          "time": 30643,
+          "kind": "left"
+        },
+        {
+          "time": 30857,
+          "kind": "right"
+        },
+        {
+          "time": 31285,
+          "kind": "left"
+        },
+        {
+          "time": 31500,
+          "kind": "right"
+        },
+        {
+          "time": 31714,
+          "kind": "left"
+        },
+        {
+          "time": 32143,
+          "kind": "flick",
+          "direction": "up"
+        },
+        {
+          "time": 32571,
+          "kind": "right"
+        },
+        {
+          "time": 33000,
+          "kind": "left"
+        },
+        {
+          "time": 33214,
+          "kind": "right"
+        },
+        {
+          "time": 33428,
+          "kind": "left"
+        },
+        {
+          "time": 33857,
+          "kind": "right"
+        },
+        {
+          "time": 34285,
+          "kind": "flick",
+          "direction": "down"
+        },
+        {
+          "time": 34714,
+          "kind": "left"
+        },
+        {
+          "time": 34928,
+          "kind": "right"
+        },
+        {
+          "time": 35143,
+          "kind": "left"
+        },
+        {
+          "time": 35571,
+          "kind": "flick",
+          "direction": "left"
+        },
+        {
+          "time": 36000,
+          "kind": "left",
+          "duration": 1285
+        },
+        {
+          "time": 36428,
+          "kind": "right"
+        },
+        {
+          "time": 36857,
+          "kind": "right"
+        },
+        {
+          "time": 37285,
+          "kind": "right"
+        },
+        {
+          "time": 37714,
+          "kind": "flick",
+          "direction": "right"
+        },
+        {
+          "time": 38143,
+          "kind": "left"
+        },
+        {
+          "time": 38357,
+          "kind": "right"
+        },
+        {
+          "time": 38571,
+          "kind": "left"
+        },
+        {
+          "time": 39000,
+          "kind": "flick",
+          "direction": "up"
+        },
+        {
+          "time": 39428,
+          "kind": "right"
+        },
+        {
+          "time": 39857,
+          "kind": "left"
+        },
+        {
+          "time": 40071,
+          "kind": "right"
+        },
+        {
+          "time": 40285,
+          "kind": "both"
+        },
+        {
+          "time": 40714,
+          "kind": "left",
+          "duration": 1500
+        },
+        {
+          "time": 41143,
+          "kind": "right"
+        },
+        {
+          "time": 41571,
+          "kind": "right"
+        },
+        {
+          "time": 42000,
+          "kind": "right"
+        },
+        {
+          "time": 42428,
+          "kind": "flick",
+          "direction": "down"
+        },
+        {
+          "time": 42857,
+          "kind": "both"
+        }
+      ]
+    }
+  ],
+  "offset": 1714,
+  "preview": 18857,
+  "author": "WOTA BEAT",
+  "cover": "cover.jpg",
+  "length": 43971
+}

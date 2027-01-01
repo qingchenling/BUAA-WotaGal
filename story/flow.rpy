@@ -55,16 +55,15 @@ label act_practice:
         python:
             chosen = [s for s in options if s["id"] == chosen_id][0]
             chosen_name = chosen["name"]
-            mg_start(chosen["id"], chosen_name)
 
-        call screen mg()
+        call screen wota_beat(skill_name=chosen_name, skill_diff=chosen["difficulty"], allow_skip=True)
 
         python:
             mg_res = _return
-            if mg_res == "skip":
+            if mg_res == "skip" or not isinstance(mg_res, dict):
                 rank, mult, skill_bonus = "SKIP", 1.0, 0
             else:
-                rank, mult, skill_bonus = calc_mg_bonus(mg_total)
+                rank, mult, skill_bonus = calc_mg_bonus(mg_res)
             gain, total = apply_practice(chosen, mult=mult)
             if skill_bonus:
                 skill += skill_bonus

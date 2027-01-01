@@ -1,0 +1,28 @@
+[
+  {
+    "id": "01_seiran",
+    "title": "青嵐",
+    "artist": "Towa",
+    "bpm": 135,
+    "offset": 1778,
+    "preview": 16000,
+    "length": 45600,
+    "audio": "audio/wota_beat/01_seiran.flac",
+    "bg": "assets/wota_beat/charts/01_seiran/bg.png",
+    "cover": "assets/wota_beat/charts/01_seiran/cover.jpg",
+    "chart": "assets/wota_beat/charts/01_seiran/chart.json"
+  },
+  {
+    "id": "02_gogatsubyou",
+    "title": "五月病気",
+    "artist": "花神春、NA_不適用",
+    "bpm": 140,
+    "offset": 1714,
+    "preview": 18857,
+    "length": 43971,
+    "audio": "audio/wota_beat/02_gogatsubyou.flac",
+    "bg": "assets/wota_beat/charts/02_gogatsubyou/bg.png",
+    "cover": "assets/wota_beat/charts/02_gogatsubyou/cover.jpg",
+    "chart": "assets/wota_beat/charts/02_gogatsubyou/chart.json"
+  }
+]
